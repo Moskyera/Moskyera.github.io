@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Mosky · Hacash Miner &amp; Wallet Downloads</title>
-  <meta name="description" content="Download HAC Miner Panel and Hacash Wallet (Android + Windows + Linux). Latest updates by Mosky." />
+  <meta name="description" content="Download HPAY Wallet, Fast Pay Hub, Hacash Full Node and HAC Miner for Android, Windows and Linux." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛏</text></svg>" />
   <style>
     :root {
@@ -198,6 +198,26 @@ cd target/release
     <hr class="divider" />
 
 
+    <h1>HPAY Fast Pay Hub</h1>
+    <p id="hub-version" class="version">Latest release: loading...</p>
+    <p class="intro">
+      Run a standalone Fast Pay Hub on Windows, Linux or a VPS. It works
+      independently from Miner Full, connects to a trusted Hacash full node
+      and never needs users' wallet private keys.
+    </p>
+
+    <div class="card btn-row">
+      <span class="badge badge-wallet">Standalone Hub</span>
+      <h2>Fast Pay network service</h2>
+      <p>Use this when you want to provide Fast Pay connections without enabling the Hub inside Miner Full. If the full node is on the same server, use <code>127.0.0.1:8080</code>. Keep the node API private and expose only the Hub through HTTPS.</p>
+      <a id="btn-hub-windows" class="btn btn-wallet-primary loading" href="#">Loading...</a>
+      <a id="btn-hub-linux" class="btn btn-linux loading" href="#">Loading...</a>
+      <a class="btn btn-secondary" href="https://github.com/Moskyera/hacash-l2-protocol/blob/main/README-HUB.txt" target="_blank" rel="noopener">Simple VPS setup guide</a>
+      <p id="err-hub" class="err" hidden></p>
+      <p>This is a technical preview. A Hub confirmation is coordinated L2 state, not automatic L1 finality, and HPAY mainnet readiness remains fail-closed until every documented gate passes.</p>
+    </div>
+
+    <hr class="divider" />
     <img class="logo logo-wallet" src="https://raw.githubusercontent.com/Moskyera/hacash-wallet/main/apps/mobile/src/assets/hb-icon.png" alt="Hacash Wallet" onerror="this.style.display='none'" />
     <h1>Hacash Wallet</h1>
     <p id="wallet-version" class="version">Latest releases: loading...</p>
@@ -249,7 +269,8 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
       <p>
         Miner: <a href="https://github.com/Moskyera/fullnodedev/releases">fullnodedev releases</a>
         | Node: <a href="https://github.com/Moskyera/fullnodedev/releases/tag/node-v1.0.10-hpay.1">standalone fullnode release</a>
-        · Wallet: <a href="https://github.com/Moskyera/hacash-wallet/releases">hacash-wallet releases</a>
+        | Hub: <a href="https://github.com/Moskyera/hacash-l2-protocol/releases/tag/hub-v0.2.2">Fast Pay Hub release</a>
+        | Wallet: <a href="https://github.com/Moskyera/hacash-wallet/releases">hacash-wallet releases</a>
       </p>
       <p style="margin-top:8px">Windows 10/11 · Linux · Android arm64 · By Mosky</p>
     </footer>
@@ -257,6 +278,11 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
   <script>
     const MINER_REPO = "Moskyera/fullnodedev";
     const WALLET_REPO = "Moskyera/hacash-wallet";
+    const HUB_REPO = "Moskyera/hacash-l2-protocol";
+    const HUB_WINDOWS_PREFIX = "hpay-fast-pay-hub-windows-x64";
+    const HUB_LINUX_PREFIX = "hpay-fast-pay-hub-linux-x86_64";
+    const HUB_WINDOWS_URL = "https://github.com/Moskyera/hacash-l2-protocol/releases/download/hub-v0.2.2/hpay-fast-pay-hub-windows-x64-hub-v0.2.2.zip";
+    const HUB_LINUX_URL = "https://github.com/Moskyera/hacash-l2-protocol/releases/download/hub-v0.2.2/hpay-fast-pay-hub-linux-x86_64-hub-v0.2.2.tar.gz";
     const FULL_PREFIX = "hacash-miner-full-windows-x64";
     const ONLY_PREFIX = "hacash-miner-only-windows-x64";
     const POOL_PREFIX = "hbit-pool-linux-x86_64";
@@ -395,6 +421,46 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
           button.classList.remove("loading");
         });
       });
+
+    // --- Standalone HPAY Fast Pay Hub (its own hub-v* releases) ---
+    fetch("https://api.github.com/repos/" + HUB_REPO + "/releases?per_page=30")
+      .then(r => {
+        if (!r.ok) throw new Error("GitHub release request failed");
+        return r.json();
+      })
+      .then(list => {
+        const release = (Array.isArray(list) ? list : [])
+          .find(r => !r.draft && (r.tag_name || "").startsWith("hub-v")) || {};
+        const ver = document.getElementById("hub-version");
+        if (ver) {
+          ver.textContent = release.tag_name
+            ? "Latest Hub release: " + release.tag_name
+            : "Latest Hub release: see GitHub Releases";
+        }
+        const assets = release.assets || [];
+        setBtn("btn-hub-windows", "err-hub",
+          pickAsset(assets, a => a.name.startsWith(HUB_WINDOWS_PREFIX) && a.name.endsWith(".zip")),
+          "Download Fast Pay Hub for Windows",
+          HUB_WINDOWS_URL);
+        setBtn("btn-hub-linux", null,
+          pickAsset(assets, a => a.name.startsWith(HUB_LINUX_PREFIX) && a.name.endsWith(".tar.gz")),
+          "Download Fast Pay Hub for Linux / VPS",
+          HUB_LINUX_URL);
+      })
+      .catch(() => {
+        const fallbacks = {
+          "btn-hub-windows": [HUB_WINDOWS_URL, "Download Fast Pay Hub for Windows"],
+          "btn-hub-linux": [HUB_LINUX_URL, "Download Fast Pay Hub for Linux / VPS"],
+        };
+        Object.entries(fallbacks).forEach(([id, [href, label]]) => {
+          const button = document.getElementById(id);
+          if (!button) return;
+          button.href = href;
+          button.textContent = label;
+          button.classList.remove("loading");
+        });
+      });
+
     // --- Wallet (mobile + desktop tags) ---
     fetch("https://api.github.com/repos/" + WALLET_REPO + "/releases?per_page=30")
       .then(r => r.json())
