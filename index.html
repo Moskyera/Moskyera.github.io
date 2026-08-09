@@ -135,6 +135,7 @@
       <p>Runs beside your own full node on a VPS or mini PC and pays miners with PPLNS.
          The package includes the fullnode, the pool, systemd units and a setup script
          that checks the machine before anything starts.</p>
+      <p id="pool-version" class="version">Latest release: loading...</p>
       <a id="btn-pool" class="btn btn-secondary loading" href="#">Loading...</a>
       <p id="err-pool" class="err" hidden></p>
       <p style="margin-top:14px"><a href="pool.html">Install guide</a></p>
@@ -269,13 +270,49 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
       return (releases || []).find(r => r.tag_name && r.tag_name.endsWith(suffix));
     }
 
+    // --- HBIT pool (its own `pool-v*` releases) ---
+    //
+    // The pool is versioned and released separately from the miner: it is server
+    // software for an operator on a VPS, not a desktop program for a miner, and
+    // a fix to the thing that holds miners' money must not wait for a miner
+    // release. So this looks for the newest release whose tag starts `pool-v`,
+    // rather than taking whatever the newest miner release happens to carry.
+    fetch("https://api.github.com/repos/" + MINER_REPO + "/releases?per_page=30")
+      .then(r => r.json())
+      .then(list => {
+        const releases = (Array.isArray(list) ? list : []).filter(r => !r.draft);
+        const rel = releases.find(r => r.tag_name && r.tag_name.startsWith("pool-v")) || {};
+        const ver = document.getElementById("pool-version");
+        if (ver) {
+          ver.textContent = rel.tag_name
+            ? "Latest release: " + rel.tag_name
+            : "Latest release: see GitHub Releases";
+        }
+        setBtn("btn-pool", "err-pool",
+          pickAsset(rel.assets || [], a => a.name.startsWith(POOL_PREFIX)),
+          "Download HBIT pool (Linux)",
+          "https://github.com/Moskyera/fullnodedev/releases");
+      })
+      .catch(() => {
+        const b = document.getElementById("btn-pool");
+        if (b) {
+          b.href = "https://github.com/Moskyera/fullnodedev/releases";
+          b.textContent = "Download HBIT pool (see GitHub Releases)";
+          b.classList.remove("loading");
+        }
+      });
+
     // --- Miner (newest published release, including pre-release RCs) ---
     fetch("https://api.github.com/repos/" + MINER_REPO + "/releases?per_page=30")
       .then(r => r.json())
       .then(list => {
         // GitHub returns releases newest-first; take the newest non-draft one so
         // release candidates (e.g. v0.4.1-opencl-rc.9) are offered for download.
-        const data = (Array.isArray(list) ? list : []).find(r => !r.draft) || {};
+        // Skip pool releases: they share this repository but are a different
+        // product, and one of them landing most recently must not become the
+        // miner download.
+        const data = (Array.isArray(list) ? list : [])
+          .find(r => !r.draft && !(r.tag_name || "").startsWith("pool-v")) || {};
         const ver = document.getElementById("miner-version");
         if (ver && data.tag_name) {
           ver.textContent = "Latest miner release: " + data.tag_name;
@@ -289,13 +326,9 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
           pickAsset(assets, a => a.name.startsWith(ONLY_PREFIX)),
           "Download Miner only",
           "https://github.com/Moskyera/fullnodedev/releases/latest");
-        setBtn("btn-pool", "err-pool",
-          pickAsset(assets, a => a.name.startsWith(POOL_PREFIX)),
-          "Download HBIT pool (Linux)",
-          "https://github.com/Moskyera/fullnodedev/releases/latest");
       })
       .catch(() => {
-        ["btn-full", "btn-only", "btn-pool"].forEach(id => {
+        ["btn-full", "btn-only"].forEach(id => {
           const b = document.getElementById(id);
           b.href = "https://github.com/Moskyera/fullnodedev/releases/latest";
           b.textContent = "Open GitHub Releases";
