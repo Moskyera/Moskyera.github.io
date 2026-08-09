@@ -207,9 +207,10 @@ cd target/release
     </p>
 
     <div class="card btn-row">
-      <span class="badge badge-wallet">Standalone Hub</span>
+      <span class="badge badge-wallet">One-click VPS Hub</span>
       <h2>Fast Pay network service</h2>
-      <p>Use this when you want to provide Fast Pay connections without enabling the Hub inside Miner Full. If the full node is on the same server, use <code>127.0.0.1:8080</code>. Keep the node API private and expose only the Hub through HTTPS.</p>
+      <p>Use this when you want to provide Fast Pay connections without enabling the Hub inside Miner Full. The Linux one-click installer asks only for your domain, a Hub name and whether it should install the full node too. It configures HTTPS automatically.</p>
+      <p>The full-node API stays private on <code>127.0.0.1:8080</code>. On a new VPS, choose to install the full node and wait for it to synchronize before using Fast Pay.</p>
       <a id="btn-hub-windows" class="btn btn-wallet-primary loading" href="#">Loading...</a>
       <a id="btn-hub-linux" class="btn btn-linux loading" href="#">Loading...</a>
       <a class="btn btn-secondary" href="https://github.com/Moskyera/hacash-l2-protocol/blob/main/README-HUB.txt" target="_blank" rel="noopener">Simple VPS setup guide</a>
@@ -269,7 +270,7 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
       <p>
         Miner: <a href="https://github.com/Moskyera/fullnodedev/releases">fullnodedev releases</a>
         | Node: <a href="https://github.com/Moskyera/fullnodedev/releases/tag/node-v1.0.10-hpay.1">standalone fullnode release</a>
-        | Hub: <a href="https://github.com/Moskyera/hacash-l2-protocol/releases/tag/hub-v0.2.2">Fast Pay Hub release</a>
+        | Hub: <a href="https://github.com/Moskyera/hacash-l2-protocol/releases/tag/hub-v0.2.3">Fast Pay Hub release</a>
         | Wallet: <a href="https://github.com/Moskyera/hacash-wallet/releases">hacash-wallet releases</a>
       </p>
       <p style="margin-top:8px">Windows 10/11 · Linux · Android arm64 · By Mosky</p>
@@ -281,8 +282,8 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
     const HUB_REPO = "Moskyera/hacash-l2-protocol";
     const HUB_WINDOWS_PREFIX = "hpay-fast-pay-hub-windows-x64";
     const HUB_LINUX_PREFIX = "hpay-fast-pay-hub-linux-x86_64";
-    const HUB_WINDOWS_URL = "https://github.com/Moskyera/hacash-l2-protocol/releases/download/hub-v0.2.2/hpay-fast-pay-hub-windows-x64-hub-v0.2.2.zip";
-    const HUB_LINUX_URL = "https://github.com/Moskyera/hacash-l2-protocol/releases/download/hub-v0.2.2/hpay-fast-pay-hub-linux-x86_64-hub-v0.2.2.tar.gz";
+    const HUB_WINDOWS_URL = "https://github.com/Moskyera/hacash-l2-protocol/releases/download/hub-v0.2.3/hpay-fast-pay-hub-windows-x64-hub-v0.2.3.zip";
+    const HUB_LINUX_URL = "https://github.com/Moskyera/hacash-l2-protocol/releases/download/hub-v0.2.3/hpay-fast-pay-hub-linux-x86_64-hub-v0.2.3.tar.gz";
     const FULL_PREFIX = "hacash-miner-full-windows-x64";
     const ONLY_PREFIX = "hacash-miner-only-windows-x64";
     const POOL_PREFIX = "hbit-pool-linux-x86_64";
@@ -444,13 +445,13 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
           HUB_WINDOWS_URL);
         setBtn("btn-hub-linux", null,
           pickAsset(assets, a => a.name.startsWith(HUB_LINUX_PREFIX) && a.name.endsWith(".tar.gz")),
-          "Download Fast Pay Hub for Linux / VPS",
+          "Download One-click Hub for Linux / VPS",
           HUB_LINUX_URL);
       })
       .catch(() => {
         const fallbacks = {
           "btn-hub-windows": [HUB_WINDOWS_URL, "Download Fast Pay Hub for Windows"],
-          "btn-hub-linux": [HUB_LINUX_URL, "Download Fast Pay Hub for Linux / VPS"],
+          "btn-hub-linux": [HUB_LINUX_URL, "Download One-click Hub for Linux / VPS"],
         };
         Object.entries(fallbacks).forEach(([id, [href, label]]) => {
           const button = document.getElementById(id);
