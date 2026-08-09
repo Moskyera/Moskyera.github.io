@@ -190,8 +190,8 @@ cd target/release
       <span class="badge">Node operators</span>
       <h2>Standalone full node</h2>
       <p>CPU-only node for Windows or Linux x86_64. Mining is disabled and the HTTP API binds to <code>127.0.0.1:8080</code> in the included example configuration.</p>
-      <a id="btn-node-windows" class="btn btn-primary loading" href="#">Loading...</a>
-      <a id="btn-node-linux" class="btn btn-linux loading" href="#">Loading...</a>
+      <a id="btn-node-windows" class="btn btn-primary" href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip">Download Full Node for Windows</a>
+      <a id="btn-node-linux" class="btn btn-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz">Download Full Node for Linux</a>
       <p id="err-node" class="err" hidden></p>
     </div>
 
@@ -248,7 +248,7 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
     <footer>
       <p>
         Miner: <a href="https://github.com/Moskyera/fullnodedev/releases">fullnodedev releases</a>
-        | Node: <a href="https://github.com/Moskyera/fullnodedev/releases?q=node-v&amp;expanded=true">standalone fullnode releases</a>
+        | Node: <a href="https://github.com/Moskyera/fullnodedev/releases/tag/node-v1.0.10-hpay.1">standalone fullnode release</a>
         · Wallet: <a href="https://github.com/Moskyera/hacash-wallet/releases">hacash-wallet releases</a>
       </p>
       <p style="margin-top:8px">Windows 10/11 · Linux · Android arm64 · By Mosky</p>
@@ -262,6 +262,8 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
     const POOL_PREFIX = "hbit-pool-linux-x86_64";
     const NODE_WINDOWS_PREFIX = "hpay-compatible-hacash-fullnode-windows-x64";
     const NODE_LINUX_PREFIX = "hpay-compatible-hacash-fullnode-linux-x86_64";
+    const NODE_WINDOWS_URL = "https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip";
+    const NODE_LINUX_URL = "https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz";
 
     function pickAsset(assets, predicate) {
       return (assets || []).find(predicate);
@@ -371,23 +373,25 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
             : "Latest node release: see GitHub Releases";
         }
         const assets = release.assets || [];
-        const fallback = "https://github.com/Moskyera/fullnodedev/releases?q=node-v&expanded=true";
         setBtn("btn-node-windows", "err-node",
           pickAsset(assets, a => a.name.startsWith(NODE_WINDOWS_PREFIX) && a.name.endsWith(".zip")),
           "Download Full Node for Windows",
-          fallback);
+          NODE_WINDOWS_URL);
         setBtn("btn-node-linux", null,
           pickAsset(assets, a => a.name.startsWith(NODE_LINUX_PREFIX) && a.name.endsWith(".tar.gz")),
           "Download Full Node for Linux",
-          fallback);
+          NODE_LINUX_URL);
       })
       .catch(() => {
-        const fallback = "https://github.com/Moskyera/fullnodedev/releases?q=node-v&expanded=true";
-        ["btn-node-windows", "btn-node-linux"].forEach(id => {
+        const fallbacks = {
+          "btn-node-windows": [NODE_WINDOWS_URL, "Download Full Node for Windows"],
+          "btn-node-linux": [NODE_LINUX_URL, "Download Full Node for Linux"],
+        };
+        Object.entries(fallbacks).forEach(([id, [href, label]]) => {
           const button = document.getElementById(id);
           if (!button) return;
-          button.href = fallback;
-          button.textContent = "Open Full Node Releases";
+          button.href = href;
+          button.textContent = label;
           button.classList.remove("loading");
         });
       });
