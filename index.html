@@ -189,7 +189,7 @@ cd target/release
     <div class="card btn-row">
       <span class="badge">Node operators</span>
       <h2>Standalone full node</h2>
-      <p>CPU-only node for Windows or Linux x86_64. Mining is disabled and the HTTP API binds to <code>127.0.0.1:8080</code> in the included example configuration.</p>
+      <p>CPU-only node for Windows or Linux x86_64. Mining is disabled and the HTTP API binds to <code>127.0.0.1:8080</code> in the included example configuration. That is the node's own port. The Fast Pay Hub listens on a different one, so you can run both on the same machine at the same time.</p>
       <a id="btn-node-windows" class="btn btn-primary" href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip">Download Full Node for Windows</a>
       <a id="btn-node-linux" class="btn btn-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz">Download Full Node for Linux</a>
       <p id="err-node" class="err" hidden></p>
@@ -210,7 +210,7 @@ cd target/release
       <span class="badge badge-wallet">One-click VPS Hub</span>
       <h2>Fast Pay network service</h2>
       <p>Use this when you want to provide Fast Pay connections without enabling the Hub inside Miner Full. The Linux one-click installer asks only for your domain, a Hub name and whether it should install the full node too. It configures HTTPS automatically.</p>
-      <p>The full-node API stays private on <code>127.0.0.1:8080</code>. On a new VPS, choose to install the full node and wait for it to synchronize before using Fast Pay.</p>
+      <p>The Hub listens on <code>127.0.0.1:9090</code> and talks to a full node on <code>127.0.0.1:8080</code>. Two different ports, so the Hub and the node run side by side without clashing &mdash; the 8080 above is the node the Hub calls, not a port the Hub takes. Both stay private; only the HTTPS reverse proxy is public. On a new VPS, choose to install the full node and wait for it to synchronize before using Fast Pay.</p>
       <a id="btn-hub-windows" class="btn btn-wallet-primary loading" href="#">Loading...</a>
       <a id="btn-hub-linux" class="btn btn-linux loading" href="#">Loading...</a>
       <a class="btn btn-secondary" href="https://github.com/Moskyera/hacash-l2-protocol/blob/main/README-HUB.txt" target="_blank" rel="noopener">Simple VPS setup guide</a>
@@ -242,6 +242,7 @@ cd target/release
       <span class="badge badge-wallet">Recommended</span>
       <h2>Windows x64 installer</h2>
       <p>Full desktop wallet with installer. Includes HAC/HACD and Hacash BTC asset transfers, Fast Pay, Windows Hello, and Quantum Lab (experimental, not for mainnet).</p>
+      <p>It also carries the AI Agent Wallet as a <strong>bounded mainnet pilot</strong> on Windows and Linux, which spends real HAC. It is off until you turn it on, and every payment needs your wallet passphrase and a press in the wallet window &mdash; none is ever made without both. At most 10 HAC is at risk in any one Fast Pay channel, and a channel closes only if the Hub co-signs, so do not put in more than you can afford to lose.</p>
       <a id="btn-win-setup" class="btn btn-wallet-primary loading" href="#">Loading...</a>
       <a id="btn-win-msi" class="btn btn-wallet loading" href="#">Loading...</a>
       <a id="btn-win-portable" class="btn btn-secondary loading" href="#">Loading...</a>
