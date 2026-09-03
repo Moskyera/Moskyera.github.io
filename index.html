@@ -201,19 +201,19 @@ cd target/release
     <h1>HPAY Fast Pay Hub</h1>
     <p id="hub-version" class="version">Latest release: loading...</p>
     <p class="intro">
-      Run a standalone Fast Pay Hub on Windows, Linux or a VPS. It works
-      independently from Miner Full, connects to a trusted Hacash full node
-      and never needs users' wallet private keys.
+      The Hub the HPAY wallet talks to. Run it on Windows, Linux or a VPS,
+      beside a trusted Hacash full node. It never needs anyone's wallet
+      private keys.
     </p>
 
     <div class="card btn-row">
       <span class="badge badge-wallet">One-click VPS Hub</span>
       <h2>Fast Pay network service</h2>
       <p>Use this when you want to provide Fast Pay connections without enabling the Hub inside Miner Full. The Linux one-click installer asks only for your domain, a Hub name and whether it should install the full node too. It configures HTTPS automatically.</p>
-      <p>The Hub listens on <code>127.0.0.1:9090</code> and talks to a full node on <code>127.0.0.1:8080</code>. Two different ports, so the Hub and the node run side by side without clashing &mdash; the 8080 above is the node the Hub calls, not a port the Hub takes. Both stay private; only the HTTPS reverse proxy is public. On a new VPS, choose to install the full node and wait for it to synchronize before using Fast Pay.</p>
+      <p>The Hub listens on <code>127.0.0.1:8790</code> and talks to a full node on <code>127.0.0.1:8080</code>. Two different ports, so the Hub and the node run side by side without clashing &mdash; the 8080 above is the node the Hub calls, not a port the Hub takes. Both stay private; only the HTTPS reverse proxy is public. On a new VPS, choose to install the full node and wait for it to synchronize before using Fast Pay.</p>
       <a id="btn-hub-windows" class="btn btn-wallet-primary loading" href="#">Loading...</a>
       <a id="btn-hub-linux" class="btn btn-linux loading" href="#">Loading...</a>
-      <a class="btn btn-secondary" href="https://github.com/Moskyera/hacash-l2-protocol/blob/main/README-HUB.txt" target="_blank" rel="noopener">Simple VPS setup guide</a>
+      <a class="btn btn-secondary" href="https://github.com/Moskyera/hacash-wallet/blob/main/scripts/hpay-fast-pay-hub/README-WINDOWS.md" target="_blank" rel="noopener">Setup guide</a>
       <p id="err-hub" class="err" hidden></p>
       <p>This is a technical preview. A Hub confirmation is coordinated L2 state, not automatic L1 finality, and HPAY mainnet readiness remains fail-closed until every documented gate passes.</p>
     </div>
@@ -271,7 +271,7 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
       <p>
         Miner: <a href="https://github.com/Moskyera/fullnodedev/releases">fullnodedev releases</a>
         | Node: <a href="https://github.com/Moskyera/fullnodedev/releases/tag/node-v1.0.10-hpay.1">standalone fullnode release</a>
-        | Hub: <a href="https://github.com/Moskyera/hacash-l2-protocol/releases/tag/hub-v0.2.3">Fast Pay Hub release</a>
+        | Hub: <a href="https://github.com/Moskyera/hacash-wallet/releases">Fast Pay Hub releases</a>
         | Wallet: <a href="https://github.com/Moskyera/hacash-wallet/releases">hacash-wallet releases</a>
       </p>
       <p style="margin-top:8px">Windows 10/11 · Linux · Android arm64 · By Mosky</p>
@@ -280,11 +280,15 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
   <script>
     const MINER_REPO = "Moskyera/fullnodedev";
     const WALLET_REPO = "Moskyera/hacash-wallet";
-    const HUB_REPO = "Moskyera/hacash-l2-protocol";
-    const HUB_WINDOWS_PREFIX = "hpay-fast-pay-hub-windows-x64";
-    const HUB_LINUX_PREFIX = "hpay-fast-pay-hub-linux-x86_64";
-    const HUB_WINDOWS_URL = "https://github.com/Moskyera/hacash-l2-protocol/releases/download/hub-v0.2.3/hpay-fast-pay-hub-windows-x64-hub-v0.2.3.zip";
-    const HUB_LINUX_URL = "https://github.com/Moskyera/hacash-l2-protocol/releases/download/hub-v0.2.3/hpay-fast-pay-hub-linux-x86_64-hub-v0.2.3.tar.gz";
+    const HUB_REPO = "Moskyera/hacash-wallet";
+    // Matched by SUFFIX, not prefix: the version sits in the MIDDLE of these
+    // names (hpay-fast-pay-hub-v1.0.3-windows-x64.zip), so a prefix test goes
+    // stale on every release and both buttons quietly fall back to "Open
+    // GitHub Releases". This way the page never needs editing again.
+    const HUB_WINDOWS_SUFFIX = "-windows-x64.zip";
+    const HUB_LINUX_SUFFIX = "-linux-x64.tar.gz";
+    const HUB_WINDOWS_URL = "https://github.com/Moskyera/hacash-wallet/releases/latest";
+    const HUB_LINUX_URL = "https://github.com/Moskyera/hacash-wallet/releases/latest";
     const FULL_PREFIX = "hacash-miner-full-windows-x64";
     const ONLY_PREFIX = "hacash-miner-only-windows-x64";
     const POOL_PREFIX = "hbit-pool-linux-x86_64";
@@ -432,7 +436,7 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
       })
       .then(list => {
         const release = (Array.isArray(list) ? list : [])
-          .find(r => !r.draft && (r.tag_name || "").startsWith("hub-v")) || {};
+          .find(r => !r.draft && (r.tag_name || "").endsWith("-hub")) || {};
         const ver = document.getElementById("hub-version");
         if (ver) {
           ver.textContent = release.tag_name
@@ -441,11 +445,11 @@ sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
         }
         const assets = release.assets || [];
         setBtn("btn-hub-windows", "err-hub",
-          pickAsset(assets, a => a.name.startsWith(HUB_WINDOWS_PREFIX) && a.name.endsWith(".zip")),
+          pickAsset(assets, a => a.name.endsWith(HUB_WINDOWS_SUFFIX)),
           "Download Fast Pay Hub for Windows",
           HUB_WINDOWS_URL);
         setBtn("btn-hub-linux", null,
-          pickAsset(assets, a => a.name.startsWith(HUB_LINUX_PREFIX) && a.name.endsWith(".tar.gz")),
+          pickAsset(assets, a => a.name.endsWith(HUB_LINUX_SUFFIX)),
           "Download One-click Hub for Linux / VPS",
           HUB_LINUX_URL);
       })
