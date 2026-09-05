@@ -267,9 +267,40 @@ chmod +x hacash-wallet-desktop-*-x64.AppImage
 sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
     </div>
 
+    <h1>Local Protocol AI</h1>
+    <p>An AI agent system that runs on your own graphics card. 38 specialists, 15 agents and an MCP tool server: no API keys, no subscriptions, nothing leaves your machine. Open source, MIT.</p>
+
+    <div class="card">
+      <h2>Windows</h2>
+      <p>Download the source, add a model and llama.cpp, run <code>start-ai.bat coder</code>. Needs a graphics card with 8 GB of video memory and about 24 GB of RAM. The README walks through every step.</p>
+      <a class="btn btn-primary" href="https://github.com/Moskyera/local-protocol-ai/archive/refs/tags/v1.0.0.zip">Download Local Protocol AI v1.0.0 (source zip)</a>
+      <a class="btn btn-secondary" href="https://github.com/Moskyera/local-protocol-ai#installing">Installation guide (README)</a>
+    </div>
+
+    <div class="card">
+      <h2>Linux / macOS</h2>
+      <p>Same download. The launcher is <code>./start-llama.sh coder</code>; it reads your card's memory and refuses to guess. Note that llama.cpp ships no CUDA binary for Linux: use its Vulkan build, or build from source.</p>
+      <a class="btn btn-linux" href="https://github.com/Moskyera/local-protocol-ai/archive/refs/tags/v1.0.0.zip">Download Local Protocol AI v1.0.0 (source zip)</a>
+      <a class="btn btn-secondary" href="https://github.com/Moskyera/local-protocol-ai/releases">All releases</a>
+    </div>
+
+    <div class="card">
+      <h2>Quick start</h2>
+      <code>git clone https://github.com/Moskyera/local-protocol-ai.git
+cd local-protocol-ai
+python -m venv .venv
+.venv\Scriptsctivate          # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env           # Linux/macOS: cp .env.example .env
+start-ai.bat coder               # Linux/macOS: ./start-llama.sh coder</code>
+      <p>It checks for updates every time it starts and shows what changed.</p>
+    </div>
+
+
     <footer>
       <p>
-        Miner: <a href="https://github.com/Moskyera/fullnodedev/releases">fullnodedev releases</a>
+        AI: <a href="https://github.com/Moskyera/local-protocol-ai/releases">local-protocol-ai releases</a>
+        | Miner: <a href="https://github.com/Moskyera/fullnodedev/releases">fullnodedev releases</a>
         | Node: <a href="https://github.com/Moskyera/fullnodedev/releases/tag/node-v1.0.10-hpay.1">standalone fullnode release</a>
         | Hub: <a href="https://github.com/Moskyera/hacash-wallet/releases">Fast Pay Hub releases</a>
         | Wallet: <a href="https://github.com/Moskyera/hacash-wallet/releases">hacash-wallet releases</a>
