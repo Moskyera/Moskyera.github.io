@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0c0d">
   <title>HAC Miner, Full Node &amp; Fast Pay Hub setup · Mosky</title>
-  <meta name="description" content="Set up HAC Miner 0.5.14 Full or Miner Only, join an HBIT pool, run a standalone node or host Fast Pay Hub with its dedicated Hacash DB1 node.">
+  <meta name="description" content="Set up HAC Miner 0.5.16 Full or Miner Only, join an HBIT pool, run a standalone node or host Fast Pay Hub with its dedicated Hacash DB1 node.">
   <link rel="icon" href="assets/hpay-mark.png">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/start.css">
@@ -47,7 +47,7 @@
 
     <section id="miner">
       <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-miner"/></svg><h2>Start HAC Miner</h2></div>
-      <p>For <strong>HAC Miner 0.5.14</strong>, choose <strong>Full</strong> to mine HAC on your own node. <strong>Miner Only</strong> includes the panel and workers for an existing mining node or a payout pool.</p>
+      <p>For <strong>HAC Miner 0.5.16</strong>, choose <strong>Full</strong> to mine HAC on your own node. <strong>Miner Only</strong> includes the panel and workers for an existing mining node or a payout pool.</p>
       <a class="guide" href="index.html#miner">Choose a miner download <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
 
       <h3>1. Extract the whole archive</h3>
@@ -69,6 +69,23 @@
 
       <h3>2. Choose your hardware in Settings</h3>
       <p>Choose <strong>HAC blocks</strong> in <strong>Simple</strong> mode. For GPU mining, check the detected card and install its OpenCL driver if needed. For CPU mining, select <strong>No GPU</strong> and at least one CPU thread. Both packages include <code>poworker-cpu</code>, which runs without OpenCL.</p>
+      <details class="instructions">
+        <summary>RX 9070 XT and 16-round HAC speeds</summary>
+        <p>Keep the new <code>x16rs/opencl</code> folder with the new worker. Select one card, run <strong>Auto Tune</strong> again and check the log for <code>X16RS repeat=16 CPU/GPU integrity self-test passed</code>. The worker compares up to 1,024 complete hashes with the CPU before starting.</p>
+        <p>Our Windows test on one RX 9070 XT with AMD OpenCL 3686.0 measured <strong>26.35 MH/s</strong> over 18.03 seconds using 64 work groups, 256 threads per group and 64 nonces per thread. The CPU verified all 453 batch winners. This offline test used height 800,000 with CPU assist off. Your results depend on the card, driver and operating conditions.</p>
+        <p>HAC rates appear only for 16-round jobs. To check one GPU offline, save the settings, stop the worker and run the following in PowerShell from the extracted Windows folder.</p>
+        <pre><code>$env:HACASH_REPEAT16_BENCH_SECONDS = "30"
+try { .\poworker.exe } finally {
+  Remove-Item Env:\HACASH_REPEAT16_BENCH_SECONDS
+}</code></pre>
+        <p>Check that the report shows <code>repeat=16</code> and the CPU verification count matches the number of measured batches. A run that reaches your temperature limit stops without publishing a speed.</p>
+      </details>
+      <details class="instructions">
+        <summary>Check GPU temperature and memory</summary>
+        <p>On Windows the miner matches the AMD driver sensor to the selected card by PCI address. The log names the card and the dashboard shows the hottest available edge, memory or hotspot reading. A blank gauge means a fresh reading is unavailable.</p>
+        <p>Select the GPU, then open <strong>Settings → Step 3 → Max GPU temp</strong>. The default of 0 monitors temperature without throttling. Set a positive temperature limit to reduce work at that limit and pause mining 5°C above it. If the sensor check fails, verify the selected card and driver before starting. See the <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.16/docs/MINING-AMD.md">AMD setup guide</a>.</p>
+        <p>When OpenCL runs short of memory, the miner retries with fewer work groups. Each retry must pass verification. If the device still fails, stop the worker, close other GPU workloads and rescan before restarting.</p>
+      </details>
       <details class="instructions">
         <summary>HACD requires a separate mining node</summary>
         <p><strong>Miner Full does not support local HACD bidding on its DB1 node.</strong> The standalone package also ships with mining disabled. Only continue if you already have a compatible diamond mining node with bidding configured.</p>
@@ -96,7 +113,7 @@
         <summary>Stop the bundled node separately</summary>
         <p>Stopping the worker can leave the node running. For Windows, press <strong>Ctrl+C</strong> in the node’s own console. For Linux, identify the <code>fullnode</code> process launched from this folder with <code>hacash-db1.ini</code> and send only that process an interrupt (SIGINT). Wait for its exit before restarting or moving the data folder.</p>
       </details>
-      <p>Read the 0.5.14 package notes for <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.14/README-RELEASE.txt">Full on Windows</a>, <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.14/README-LINUX-RELEASE.txt">Full on Linux</a>, <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.14/README-MINER-ONLY.txt">Miner Only on Windows</a> or <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.14/README-LINUX-MINER-ONLY.txt">Miner Only on Linux</a>.</p>
+      <p>Read the 0.5.16 package notes for <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.16/README-RELEASE.txt">Full on Windows</a>, <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.16/README-LINUX-RELEASE.txt">Full on Linux</a>, <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.16/README-MINER-ONLY.txt">Miner Only on Windows</a> or <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.16/README-LINUX-MINER-ONLY.txt">Miner Only on Linux</a>.</p>
       <div class="route-links"><a href="#help">Troubleshooting</a><a href="pool.html">Host an HBIT pool <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a></div>
     </section>
 
@@ -167,7 +184,7 @@
       <h2>Quick fixes</h2>
       <details class="instructions">
         <summary>GPU integrity error or nonce mismatch</summary>
-        <p>Stop the worker. Under Settings, choose <strong>No GPU</strong> and at least one CPU thread. Restart and check the log for CPU work. This is the recommended setup for the Radeon RX 9070 XT with AMD OpenCL 3686.0, where our local verification detected inconsistent GPU results.</p>
+        <p>Stop the worker. Extract the latest release to a new folder, including its OpenCL files. If the check still fails, choose <strong>No GPU</strong> and at least one CPU thread in Settings. Restart and check the log for CPU work. The worker excludes a failing GPU for the rest of the session.</p>
       </details>
       <details class="instructions">
         <summary>Setup reports a missing file</summary>
@@ -175,7 +192,7 @@
       </details>
       <details class="instructions">
         <summary>The panel cannot find a GPU</summary>
-        <p>Install your graphics vendor’s OpenCL driver. From the extracted directory, run <code>LIST-OPENCL.bat</code> on Windows or <code>./list_opencl</code> on Linux. Then choose <strong>Rescan</strong> in the panel. <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.14/docs/MINING-LINUX.md">Linux driver guide</a></p>
+        <p>Install your graphics vendor’s OpenCL driver. From the extracted directory, run <code>LIST-OPENCL.bat</code> on Windows or <code>./list_opencl</code> on Linux. Then choose <strong>Rescan</strong> in the panel. <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.16/docs/MINING-LINUX.md">Linux driver guide</a></p>
       </details>
       <details class="instructions">
         <summary>The node cannot start or the port is busy</summary>

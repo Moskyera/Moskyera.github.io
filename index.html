@@ -214,44 +214,44 @@
     <section class="product" id="miner">
       <div>
         <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-miner"/></svg><h2>HAC Miner Panel</h2></div>
-        <!-- release:miner-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/v0.5.14" aria-label="Release notes for v0.5.14">v0.5.14<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
+        <!-- release:miner-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/v0.5.16" aria-label="Release notes for v0.5.16">v0.5.16<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
         <p>Choose <strong>Full</strong> for solo HAC with the bundled 1.4.1 mainnet node. Choose <strong>Miner only</strong> for a compatible pool or a mining node you already run.</p>
         <p>Extract to a new folder. For solo HAC, enter your own public reward address and wait for sync. HACD requires an external node with bidding configured.</p>
-        <p class="caution">On the Radeon RX 9070 XT with AMD OpenCL 3686.0, use <strong>No GPU</strong> and at least one CPU thread. We observed inconsistent GPU results on this setup.</p>
+        <p><strong>RX 9070 XT fix.</strong> The worker checks 16-round GPU results against the CPU at startup. HAC speeds count complete 16-round hashes. After upgrading, run Auto Tune again.</p>
         <a class="guide" href="start.html#miner">Set up your miner on Windows or Linux <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="downloads"><h3>Full package</h3>
         <!-- release:full --><div class="build">
-          <a id="btn-full" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-full-windows-x64-v0.5.14.zip" title="hacash-miner-full-windows-x64-v0.5.14.zip" aria-label="Download hacash-miner-full-windows-x64-v0.5.14.zip, 15.8 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>15.8 MB</small></a>
+          <a id="btn-full" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.16/hacash-miner-full-windows-x64-v0.5.16.zip" title="hacash-miner-full-windows-x64-v0.5.16.zip" aria-label="Download hacash-miner-full-windows-x64-v0.5.16.zip, 15.8 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>15.8 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-miner-full-windows-x64-v0.5.14.zip</span></summary>
-            <p>hacash-miner-full-windows-x64-v0.5.14.zip</p><code>08dba1249fd905e7ebd2daed62fedf20054d0d942992d0d610c6719d36135f5e</code>
-            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-full-windows-x64-v0.5.14.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-miner-full-windows-x64-v0.5.16.zip</span></summary>
+            <p>hacash-miner-full-windows-x64-v0.5.16.zip</p><code>6df5977b080f4cefb9c35deba62d70067130fb77029267aa4ad06e1c0e98b332</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.16/hacash-miner-full-windows-x64-v0.5.16.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release -->
         <!-- release:full-linux --><div class="build">
-          <a id="btn-full-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-full-linux-x86_64-v0.5.14.tar.gz" title="hacash-miner-full-linux-x86_64-v0.5.14.tar.gz" aria-label="Download hacash-miner-full-linux-x86_64-v0.5.14.tar.gz, 15.8 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>15.8 MB</small></a>
+          <a id="btn-full-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.16/hacash-miner-full-linux-x86_64-v0.5.16.tar.gz" title="hacash-miner-full-linux-x86_64-v0.5.16.tar.gz" aria-label="Download hacash-miner-full-linux-x86_64-v0.5.16.tar.gz, 15.8 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>15.8 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-miner-full-linux-x86_64-v0.5.14.tar.gz</span></summary>
-            <p>hacash-miner-full-linux-x86_64-v0.5.14.tar.gz</p><code>726ae128aae06582c7130f8341c8f29c0eabee72d82a3b35e9dd5793c8bee7c0</code>
-            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-full-linux-x86_64-v0.5.14.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-miner-full-linux-x86_64-v0.5.16.tar.gz</span></summary>
+            <p>hacash-miner-full-linux-x86_64-v0.5.16.tar.gz</p><code>ce889312c4aa8c6b3f52bc8b8b82cfbabf3e48261571b84d8604f79820d5f714</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.16/hacash-miner-full-linux-x86_64-v0.5.16.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release -->
         <h3>Miner only</h3>
         <!-- release:only --><div class="build">
-          <a id="btn-only" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-only-windows-x64-v0.5.14.zip" title="hacash-miner-only-windows-x64-v0.5.14.zip" aria-label="Download hacash-miner-only-windows-x64-v0.5.14.zip, 13.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>13.3 MB</small></a>
+          <a id="btn-only" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.16/hacash-miner-only-windows-x64-v0.5.16.zip" title="hacash-miner-only-windows-x64-v0.5.16.zip" aria-label="Download hacash-miner-only-windows-x64-v0.5.16.zip, 13.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>13.3 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-miner-only-windows-x64-v0.5.14.zip</span></summary>
-            <p>hacash-miner-only-windows-x64-v0.5.14.zip</p><code>07af9864f1370482dd516034e73fe53f0e6be480bd215d050dfcc43193f9aea8</code>
-            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-only-windows-x64-v0.5.14.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-miner-only-windows-x64-v0.5.16.zip</span></summary>
+            <p>hacash-miner-only-windows-x64-v0.5.16.zip</p><code>456db793162d6830f8b3e5df2e90e520dab5ca9de4afb1d11bdaeb2af416205f</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.16/hacash-miner-only-windows-x64-v0.5.16.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release -->
         <!-- release:only-linux --><div class="build">
-          <a id="btn-only-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-only-linux-x86_64-v0.5.14.tar.gz" title="hacash-miner-only-linux-x86_64-v0.5.14.tar.gz" aria-label="Download hacash-miner-only-linux-x86_64-v0.5.14.tar.gz, 13.1 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>13.1 MB</small></a>
+          <a id="btn-only-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.16/hacash-miner-only-linux-x86_64-v0.5.16.tar.gz" title="hacash-miner-only-linux-x86_64-v0.5.16.tar.gz" aria-label="Download hacash-miner-only-linux-x86_64-v0.5.16.tar.gz, 13.1 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>13.1 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-miner-only-linux-x86_64-v0.5.14.tar.gz</span></summary>
-            <p>hacash-miner-only-linux-x86_64-v0.5.14.tar.gz</p><code>13d7dd2c716a348ceff952c3f934c037d1079fa7202e38b0118169cbedc87ee1</code>
-            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-only-linux-x86_64-v0.5.14.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-miner-only-linux-x86_64-v0.5.16.tar.gz</span></summary>
+            <p>hacash-miner-only-linux-x86_64-v0.5.16.tar.gz</p><code>72a7058af17372980f7ab56789bd3457a8bee11ad9f1db5d46bf0b21379f3fba</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.16/hacash-miner-only-linux-x86_64-v0.5.16.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release --></div>
     </section>

@@ -79,38 +79,38 @@
       "0a08c7b5a836d0d422bbcb4ba76246b5d7a4d31d3d77b33f9ac51ba1a6d72d8c"
     ]
   },
-  "v0.5.14": {
-    "hacash-miner-full-windows-x64-v0.5.14.zip": [
-      15836319,
-      "08dba1249fd905e7ebd2daed62fedf20054d0d942992d0d610c6719d36135f5e"
+  "v0.5.16": {
+    "hacash-miner-full-windows-x64-v0.5.16.zip": [
+      15842944,
+      "6df5977b080f4cefb9c35deba62d70067130fb77029267aa4ad06e1c0e98b332"
     ],
-    "hacash-miner-full-windows-x64-v0.5.14.zip.sha256": [
+    "hacash-miner-full-windows-x64-v0.5.16.zip.sha256": [
       109,
-      "c76cc9a531f1bf7e06fe3b1a843383fb679acc1578ec664c37ec0b27f23a286b"
+      "b6a5723c71bde6e8c7763c2b7eab46f5c24bc192fb15b5f16a0631ad652b7c71"
     ],
-    "hacash-miner-only-windows-x64-v0.5.14.zip": [
-      13257583,
-      "07af9864f1370482dd516034e73fe53f0e6be480bd215d050dfcc43193f9aea8"
+    "hacash-miner-only-windows-x64-v0.5.16.zip": [
+      13264213,
+      "456db793162d6830f8b3e5df2e90e520dab5ca9de4afb1d11bdaeb2af416205f"
     ],
-    "hacash-miner-only-windows-x64-v0.5.14.zip.sha256": [
+    "hacash-miner-only-windows-x64-v0.5.16.zip.sha256": [
       109,
-      "3859584c8ef7b59033772795b99adbb9927e7db12d9c41843bd2d36fe0f92f9c"
+      "0217d80a1453afaf69a25706a97f1c67fb0ec818b4d00285a713bd06f47e9d59"
     ],
-    "hacash-miner-full-linux-x86_64-v0.5.14.tar.gz": [
-      15769488,
-      "726ae128aae06582c7130f8341c8f29c0eabee72d82a3b35e9dd5793c8bee7c0"
+    "hacash-miner-full-linux-x86_64-v0.5.16.tar.gz": [
+      15792344,
+      "ce889312c4aa8c6b3f52bc8b8b82cfbabf3e48261571b84d8604f79820d5f714"
     ],
-    "hacash-miner-full-linux-x86_64-v0.5.14.tar.gz.sha256": [
+    "hacash-miner-full-linux-x86_64-v0.5.16.tar.gz.sha256": [
       112,
-      "d0bcd7296f1e40f3872203658fdf9dec17beab017fa331c9f4c18f806780ddb2"
+      "8e721e944332a1f95cdae25b5d8c1626054f49f6f84d5ed86c3d56f00e0b7454"
     ],
-    "hacash-miner-only-linux-x86_64-v0.5.14.tar.gz": [
-      13086870,
-      "13d7dd2c716a348ceff952c3f934c037d1079fa7202e38b0118169cbedc87ee1"
+    "hacash-miner-only-linux-x86_64-v0.5.16.tar.gz": [
+      13110631,
+      "72a7058af17372980f7ab56789bd3457a8bee11ad9f1db5d46bf0b21379f3fba"
     ],
-    "hacash-miner-only-linux-x86_64-v0.5.14.tar.gz.sha256": [
+    "hacash-miner-only-linux-x86_64-v0.5.16.tar.gz.sha256": [
       112,
-      "154272ff93456d261bff58859393de20a3fe63c1154789702857e3074693b852"
+      "b8699c85f18954617d92f4b81623e5062391eb11e6a3102396382e7bcc665eb8"
     ]
   },
   "pool-v0.2.5": {

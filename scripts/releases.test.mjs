@@ -25,6 +25,12 @@ test('setup guides match the published mainnet packages and preserve the separat
   assert.ok(start.includes('hpay-db1.ini') && start.includes('mainnet-bounded-pilot'));
   assert.ok(start.includes('/v1/readiness/mainnet') && start.includes('trusted_bounded_pilot'));
   assert.ok(start.includes('No GPU') && start.includes('RX 9070 XT'));
+  assert.ok(html.includes('16-round hashes') && start.includes('HACASH_REPEAT16_BENCH_SECONDS'));
+  assert.ok(start.includes('X16RS repeat=16 CPU/GPU integrity self-test passed'));
+  assert.ok(start.includes('PCI address') && start.includes('temperature limit'));
+  assert.ok(start.includes('Max GPU temp') && start.includes('without throttling'));
+  assert.ok(start.includes('fewer work groups'));
+  assert.doesNotMatch(html + start, /repeat\s*=\s*1\b/);
   if (config.hubDownloads) {
     assert.ok(start.includes('/blob/'+groups.hub.tag+'/docs/HUB-OPERATOR.md'));
     for (const os of ['windows','linux']) assert.ok(html.includes('id="btn-hub-'+os+'"'));
