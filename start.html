@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0c0d">
-  <title>HAC Miner &amp; Full Node setup · Mosky</title>
-  <meta name="description" content="Set up HAC Miner 0.5.13 Full or Miner Only, join an HBIT pool, or run the standalone Hacash 1.4.1 DB1 node on Windows and Linux.">
+  <title>HAC Miner, Full Node &amp; Fast Pay Hub setup · Mosky</title>
+  <meta name="description" content="Set up HAC Miner 0.5.14 Full or Miner Only, join an HBIT pool, run a standalone node or host Fast Pay Hub with its dedicated Hacash DB1 node.">
   <link rel="icon" href="assets/hpay-mark.png">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/start.css">
@@ -36,17 +36,18 @@
   <main class="wrap guide-page first-run" id="main">
     <a class="back" href="index.html">← All downloads</a>
     <p class="eyebrow"><span></span>First run · Windows &amp; Linux x64</p>
-    <h1>Set up a <em>miner or node</em></h1>
+    <h1>Set up your <em>Hacash software</em></h1>
     <aside class="notice"><strong>Choose one local node</strong><p>Miner Full includes Hacash 1.4.1 (DB1). For solo HAC mining, start with Full and skip the standalone download. Keep each installation in a separate writable folder. Never reuse another node’s database or configuration.</p></aside>
     <nav class="route-links" aria-label="Setup guides">
       <a href="#miner"><svg aria-hidden="true" class="icon"><use href="#i-miner"/></svg> HAC Miner</a>
       <a href="#node"><svg aria-hidden="true" class="icon"><use href="#i-node"/></svg> Full Node</a>
+      <a href="#hub">Fast Pay Hub</a>
       <a href="#help">Troubleshooting</a>
     </nav>
 
     <section id="miner">
       <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-miner"/></svg><h2>Start HAC Miner</h2></div>
-      <p>For <strong>HAC Miner 0.5.13</strong>, choose <strong>Full</strong> to mine HAC on your own node. <strong>Miner Only</strong> includes the panel and workers for an existing mining node or a payout pool.</p>
+      <p>For <strong>HAC Miner 0.5.14</strong>, choose <strong>Full</strong> to mine HAC on your own node. <strong>Miner Only</strong> includes the panel and workers for an existing mining node or a payout pool.</p>
       <a class="guide" href="index.html#miner">Choose a miner download <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
 
       <h3>1. Extract the whole archive</h3>
@@ -95,14 +96,14 @@
         <summary>Stop the bundled node separately</summary>
         <p>Stopping the worker can leave the node running. For Windows, press <strong>Ctrl+C</strong> in the node’s own console. For Linux, identify the <code>fullnode</code> process launched from this folder with <code>hacash-db1.ini</code> and send only that process an interrupt (SIGINT). Wait for its exit before restarting or moving the data folder.</p>
       </details>
-      <p>Read the 0.5.13 package notes for <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.13/README-RELEASE.txt">Full on Windows</a>, <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.13/README-LINUX-RELEASE.txt">Full on Linux</a>, <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.13/README-MINER-ONLY.txt">Miner Only on Windows</a> or <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.13/README-LINUX-MINER-ONLY.txt">Miner Only on Linux</a>.</p>
+      <p>Read the 0.5.14 package notes for <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.14/README-RELEASE.txt">Full on Windows</a>, <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.14/README-LINUX-RELEASE.txt">Full on Linux</a>, <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.14/README-MINER-ONLY.txt">Miner Only on Windows</a> or <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.14/README-LINUX-MINER-ONLY.txt">Miner Only on Linux</a>.</p>
       <div class="route-links"><a href="#help">Troubleshooting</a><a href="pool.html">Host an HBIT pool <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a></div>
     </section>
 
     <section id="node">
       <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-node"/></svg><h2>Run the standalone Full Node</h2></div>
       <p>Use <strong>Hacash 1.4.1 (DB1)</strong>, package <code>mainnet-v1.4.1-3</code>, to run a local mainnet node. Mining is disabled. You need no reward address, wallet password or GPU.</p>
-      <aside class="notice"><strong>Fast Pay Hub is unsupported on this node</strong><p>The standalone DB1 node provides <code>/status</code>. It lacks the capabilities API required by the legacy HPAY Fast Pay Hub.</p></aside>
+      <aside class="notice"><strong>Running a Hub?</strong><p>Use the <a href="#hub">operator package</a>. Only its dedicated DB1 build checks the network identity at transaction submission for HPAY.</p></aside>
       <a class="guide" href="index.html#node">Choose a node download <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
 
       <h3>1. Prepare a separate folder</h3>
@@ -134,15 +135,47 @@
       <p>To stop the node, press <strong>Ctrl+C</strong> and wait for the process to exit before copying data or restarting. During initial sync this can take a minute. See the <a href="https://github.com/Moskyera/fullnodedev/blob/mainnet-v1.4.1-3/scripts/mainnet-node/README.txt">DB1 package guide</a>.</p>
     </section>
 
+    <section id="hub">
+      <h2>Run Fast Pay Hub with DB1</h2>
+      <p>For operators who know their users. To pay from a wallet you do not need to run a Hub.</p>
+      <aside class="notice"><strong>Understand the custody risk</strong><p>The trusted mainnet pilot requires both parties to sign a channel close. If an operator disappears, funds may stay locked. There is no unilateral exit. Use L1 for ordinary payments.</p></aside>
+      <a class="guide" href="index.html#hub">Choose a Hub download <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+      <h3>1. Prepare the operator node</h3>
+      <p>Verify the archive and GitHub build provenance. Extract the entire package to a private, permanent directory. Keep <code>hpay-db1.ini</code> and the launchers together. Use a fresh <code>hpay_hub_mainnet_db1</code> directory. Never reuse DB8 data or point two processes at one database.</p>
+      <p>Keep ports 8080 and 8790 free on this machine. Both services listen on loopback. Keep them private and use an HTTPS reverse proxy for client access to the Hub.</p>
+      <div class="start-options">
+        <article>
+          <h4>Windows x64</h4>
+          <p>Run <code>START-NODE.bat</code> as a standard user. Leave the window open. From a second Command Prompt in the same folder, check synchronization.</p>
+          <pre><code>powershell.exe -NoProfile -File .\preflight.ps1</code></pre>
+          <p>Once ready, follow the <a href="https://github.com/Moskyera/hacash-wallet/blob/v1.1.2-hub/scripts/hpay-fast-pay-hub/README-WINDOWS.md">Windows guide</a> to configure and run <code>START-HUB.bat</code>.</p>
+        </article>
+        <article>
+          <h4>Linux x64</h4>
+          <p>Run <code>./START-NODE.sh</code> as an unprivileged user. Leave it running. From a second terminal in the same folder, check synchronization.</p>
+          <pre><code>python3 -I -B ./preflight.py probe</code></pre>
+          <p>Once ready, follow the <a href="https://github.com/Moskyera/hacash-wallet/blob/v1.1.2-hub/scripts/hpay-fast-pay-hub/README.md">Linux guide</a> to install the Hub service from an administrator-controlled copy.</p>
+        </article>
+      </div>
+      <h3>2. Set limits and verify readiness</h3>
+      <p>Use a dedicated low-balance signer and independent state and journal keys. Keep the keys private and back them up securely with the corresponding state. The operator must allowlist users and each wallet must explicitly accept the risks.</p>
+      <p>The <code>mainnet-bounded-pilot</code> profile caps payments at 1 HAC, new channels at 10 HAC and aggregate value at 100 HAC. Choose lower caps for a small group. Hub fees are zero. On-chain transactions still require network fees.</p>
+      <p>Before accepting traffic, check <code>http://127.0.0.1:8790/v1/readiness/mainnet</code> locally. Require <code>payments_enabled</code> and <code>trusted_bounded_pilot</code> to be true. If any check fails, keep channels unfunded and review the <a href="https://github.com/Moskyera/hacash-wallet/blob/v1.1.2-hub/docs/HUB-OPERATOR.md">operator guide</a>.</p>
+    </section>
+
     <section id="help">
       <h2>Quick fixes</h2>
+      <details class="instructions">
+        <summary>GPU integrity error or nonce mismatch</summary>
+        <p>Stop the worker. Under Settings, choose <strong>No GPU</strong> and at least one CPU thread. Restart and check the log for CPU work. This is the recommended setup for the Radeon RX 9070 XT with AMD OpenCL 3686.0, where our local verification detected inconsistent GPU results.</p>
+      </details>
       <details class="instructions">
         <summary>Setup reports a missing file</summary>
         <p>Extract the entire archive again in a new folder. Run the setup file beside the panel, outside the ZIP. On Linux, launch the panel from a desktop session.</p>
       </details>
       <details class="instructions">
         <summary>The panel cannot find a GPU</summary>
-        <p>Install your graphics vendor’s OpenCL driver. From the extracted directory, run <code>LIST-OPENCL.bat</code> on Windows or <code>./list_opencl</code> on Linux. Then choose <strong>Rescan</strong> in the panel. <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.13/docs/MINING-LINUX.md">Linux driver guide</a></p>
+        <p>Install your graphics vendor’s OpenCL driver. From the extracted directory, run <code>LIST-OPENCL.bat</code> on Windows or <code>./list_opencl</code> on Linux. Then choose <strong>Rescan</strong> in the panel. <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.14/docs/MINING-LINUX.md">Linux driver guide</a></p>
       </details>
       <details class="instructions">
         <summary>The node cannot start or the port is busy</summary>

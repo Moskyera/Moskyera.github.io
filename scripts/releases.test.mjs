@@ -21,7 +21,14 @@ test('setup guides match the published mainnet packages and preserve the separat
     assert.ok(start.includes(text),text);
   }
   assert.ok(pool.includes('./START-NODE.sh') && !pool.includes('<code>./hacash</code>'));
-  assert.ok(html.includes('legacy DB8 node'));
+  assert.ok(html.includes('Both parties must cooperate'));
+  assert.ok(start.includes('hpay-db1.ini') && start.includes('mainnet-bounded-pilot'));
+  assert.ok(start.includes('/v1/readiness/mainnet') && start.includes('trusted_bounded_pilot'));
+  assert.ok(start.includes('No GPU') && start.includes('RX 9070 XT'));
+  if (config.hubDownloads) {
+    assert.ok(start.includes('/blob/'+groups.hub.tag+'/docs/HUB-OPERATOR.md'));
+    for (const os of ['windows','linux']) assert.ok(html.includes('id="btn-hub-'+os+'"'));
+  }
   assert.throws(()=>catalog({...config,node:'node-v1.0.10-hpay.4'}),/Invalid node/);
 });
 
@@ -186,6 +193,28 @@ test('stable Windows Full and Light share one manifest and do not depend on eith
   for (const key of ['hubDownloads','windowsFull']) {
     assert.throws(()=>catalog({...stable,[key]:'false'}),/Invalid/);
   }
+});
+
+test('operator downloads require a stable Hub release and separate verified manifests', async () => {
+  const {hub} = catalog({...config,hub:'v1.1.2-hub',hubDownloads:true});
+  const {files,sums} = fixture(hub);
+  const base = hub.base+'/download/'+hub.tag+'/';
+  const release = {
+    tag_name:hub.tag, draft:false, prerelease:false,
+    assets:Object.entries(files).map(([name,[size,digest]])=>({
+      name, size, state:'uploaded', digest:'sha256:'+digest, browser_download_url:base+name,
+    })),
+  };
+  const request = async url => url.startsWith('https://api.github.com/')
+    ? Response.json(release) : new Response(sums[url.slice(base.length)]);
+  assert.deepEqual(Object.keys(hub.items).sort(),['hub-linux','hub-windows']);
+  assert.equal(Object.keys(sums).length,2);
+  assert.deepEqual(await fetchAssets('hub',hub,request),files);
+  release.prerelease = true;
+  await assert.rejects(fetchAssets('hub',hub,request));
+  release.prerelease = false;
+  release.assets = release.assets.filter(a=>a.name !== hub.items['hub-linux'].checksum);
+  await assert.rejects(fetchAssets('hub',hub,request),/Missing/);
 });
 
 test('stable release refresh verifies all filenames, sizes, digests and manifest entries', async () => {

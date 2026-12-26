@@ -2,7 +2,7 @@
 
 Public download page for **HPAY Wallet**, **HPAY Fast Pay Hub**, Hacash mainnet DB1, HAC Miner and HBIT Pool. Open **https://moskyera.github.io**
 
-The standalone node, Miner Full and HBIT packages use Hacash 1.4.1 DB1. The legacy Hub requires a separate compatible DB8 node. Keep the compatibility warning in place until the Hub works on the current mainnet.
+The standalone node, Miner Full and HBIT packages use Hacash 1.4.1 DB1. The Fast Pay Hub archive includes its own DB1 operator node with network-bound submission. Keep the trusted pilot limits, cooperative close risk and separate database requirements visible.
 
 Direct GitHub release links, package sizes and SHA-256 digests are embedded in both HTML pages. Visitors can download with JavaScript disabled. With Web Crypto available, the optional file checker runs locally.
 

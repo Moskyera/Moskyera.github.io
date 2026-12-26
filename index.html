@@ -150,7 +150,7 @@
           <p><a href="https://github.com/Moskyera/hacash-wallet/blob/main/docs/desktop-1.1.md">Read the HPAY guide for node setup, backups and recovery</a></p>
         </details>
         <details class="note"><summary>Mainnet support and payment channels</summary>
-          <p>Use L1 transfers. Desktop 1.1.2 excludes the experimental Agent mainnet pilot. Keep Fast Pay channels unfunded. The <a href="#hub">Fast Pay Hub</a> needs a node with additional APIs. Keep Quantum Lab off mainnet.</p>
+          <p>Use L1 for ordinary payments. <a href="#hub">Fast Pay</a> requires a trusted operator, an allowlist and explicit consent. Desktop 1.1.2 excludes the experimental Agent mainnet pilot. Keep Quantum Lab off mainnet.</p>
         </details>
       </section>
 
@@ -184,13 +184,29 @@
     <section class="product" id="hub">
       <div>
         <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-hub"/></svg><h2>Fast Pay Hub</h2></div>
-        <!-- release:hub-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.1.0-hub" aria-label="Release notes for v1.1.0-hub">v1.1.0-hub<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
-        <p>Hub downloads are paused. The legacy DB8 node did not synchronize with current peers in our mainnet test.</p>
+        <!-- release:hub-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.1.2-hub" aria-label="Release notes for v1.1.2-hub">v1.1.2-hub<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
+        <p>For operators serving an allowlist of HPAY users. Both packages include the Hub and a dedicated Hacash 1.4.1 DB1 node with local transaction checks.</p>
+        <p>Start the included node first. Keep its database separate from the wallet, miner and standalone node.</p>
+        <a class="guide" href="start.html#hub">Set up Fast Pay Hub <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="downloads">
-        <p class="caution"><strong>Do not fund new channels.</strong> Hacash 1.4.1 DB1 lacks the Hub capability and submission APIs. Use mainnet L1 transfers for ordinary payments.</p>
-        <!-- release:hub-windows --><!-- /release -->
-        <!-- release:hub-linux --><!-- /release -->
+        <p class="caution"><strong>Both parties must cooperate to close a channel.</strong> Funds can stay locked if the operator goes offline. Only the limited, trusted mainnet pilot is supported. Verify the archive before installation. Windows binaries are unsigned.</p>
+        <!-- release:hub-windows --><div class="build">
+          <a id="btn-hub-windows" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-hub/hpay-fast-pay-hub-v1.1.2-windows-x64.zip" title="hpay-fast-pay-hub-v1.1.2-windows-x64.zip" aria-label="Download hpay-fast-pay-hub-v1.1.2-windows-x64.zip, 8.8 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>8.8 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hpay-fast-pay-hub-v1.1.2-windows-x64.zip</span></summary>
+            <p>hpay-fast-pay-hub-v1.1.2-windows-x64.zip</p><code>3d28332ab2b0f5d2a67d42bafa991d04de503002b41212f90693c36b8c2cf294</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-hub/SHA256SUMS-hpay-fast-pay-hub-v1.1.2-windows-x64.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release -->
+        <!-- release:hub-linux --><div class="build">
+          <a id="btn-hub-linux" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-hub/hpay-fast-pay-hub-v1.1.2-linux-x64.tar.gz" title="hpay-fast-pay-hub-v1.1.2-linux-x64.tar.gz" aria-label="Download hpay-fast-pay-hub-v1.1.2-linux-x64.tar.gz, 9.4 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>9.4 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hpay-fast-pay-hub-v1.1.2-linux-x64.tar.gz</span></summary>
+            <p>hpay-fast-pay-hub-v1.1.2-linux-x64.tar.gz</p><code>31692f1a928bc8c4db036b1a4045a0dc8f8d105ff701db7703e180267423c0ef</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-hub/SHA256SUMS-hpay-fast-pay-hub-v1.1.2-linux-x64.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release -->
       </div>
     </section>
 
@@ -198,43 +214,44 @@
     <section class="product" id="miner">
       <div>
         <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-miner"/></svg><h2>HAC Miner Panel</h2></div>
-        <!-- release:miner-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/v0.5.13" aria-label="Release notes for v0.5.13">v0.5.13<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
+        <!-- release:miner-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/v0.5.14" aria-label="Release notes for v0.5.14">v0.5.14<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
         <p>Choose <strong>Full</strong> for solo HAC with the bundled 1.4.1 mainnet node. Choose <strong>Miner only</strong> for a compatible pool or a mining node you already run.</p>
-        <p>Extract the entire archive to a new folder. Select CPU or an OpenCL GPU. For solo HAC, enter your own public reward address and wait for sync. HACD requires an external node with bidding configured.</p>
+        <p>Extract to a new folder. For solo HAC, enter your own public reward address and wait for sync. HACD requires an external node with bidding configured.</p>
+        <p class="caution">On the Radeon RX 9070 XT with AMD OpenCL 3686.0, use <strong>No GPU</strong> and at least one CPU thread. We observed inconsistent GPU results on this setup.</p>
         <a class="guide" href="start.html#miner">Set up your miner on Windows or Linux <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="downloads"><h3>Full package</h3>
         <!-- release:full --><div class="build">
-          <a id="btn-full" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.13/hacash-miner-full-windows-x64-v0.5.13.zip" title="hacash-miner-full-windows-x64-v0.5.13.zip" aria-label="Download hacash-miner-full-windows-x64-v0.5.13.zip, 15.8 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>15.8 MB</small></a>
+          <a id="btn-full" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-full-windows-x64-v0.5.14.zip" title="hacash-miner-full-windows-x64-v0.5.14.zip" aria-label="Download hacash-miner-full-windows-x64-v0.5.14.zip, 15.8 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>15.8 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-miner-full-windows-x64-v0.5.13.zip</span></summary>
-            <p>hacash-miner-full-windows-x64-v0.5.13.zip</p><code>2ad71d1e51d2cb2c3b6f9a9c8107240d5a1aa283a26e2fcb38b4e099dcc88388</code>
-            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.13/hacash-miner-full-windows-x64-v0.5.13.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-miner-full-windows-x64-v0.5.14.zip</span></summary>
+            <p>hacash-miner-full-windows-x64-v0.5.14.zip</p><code>08dba1249fd905e7ebd2daed62fedf20054d0d942992d0d610c6719d36135f5e</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-full-windows-x64-v0.5.14.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release -->
         <!-- release:full-linux --><div class="build">
-          <a id="btn-full-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.13/hacash-miner-full-linux-x86_64-v0.5.13.tar.gz" title="hacash-miner-full-linux-x86_64-v0.5.13.tar.gz" aria-label="Download hacash-miner-full-linux-x86_64-v0.5.13.tar.gz, 15.8 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>15.8 MB</small></a>
+          <a id="btn-full-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-full-linux-x86_64-v0.5.14.tar.gz" title="hacash-miner-full-linux-x86_64-v0.5.14.tar.gz" aria-label="Download hacash-miner-full-linux-x86_64-v0.5.14.tar.gz, 15.8 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>15.8 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-miner-full-linux-x86_64-v0.5.13.tar.gz</span></summary>
-            <p>hacash-miner-full-linux-x86_64-v0.5.13.tar.gz</p><code>ace1e23c2af5c5d7f3789044c4863c7c47c36e15087dd67cfffb37dbecf0668e</code>
-            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.13/hacash-miner-full-linux-x86_64-v0.5.13.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-miner-full-linux-x86_64-v0.5.14.tar.gz</span></summary>
+            <p>hacash-miner-full-linux-x86_64-v0.5.14.tar.gz</p><code>726ae128aae06582c7130f8341c8f29c0eabee72d82a3b35e9dd5793c8bee7c0</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-full-linux-x86_64-v0.5.14.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release -->
         <h3>Miner only</h3>
         <!-- release:only --><div class="build">
-          <a id="btn-only" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.13/hacash-miner-only-windows-x64-v0.5.13.zip" title="hacash-miner-only-windows-x64-v0.5.13.zip" aria-label="Download hacash-miner-only-windows-x64-v0.5.13.zip, 13.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>13.3 MB</small></a>
+          <a id="btn-only" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-only-windows-x64-v0.5.14.zip" title="hacash-miner-only-windows-x64-v0.5.14.zip" aria-label="Download hacash-miner-only-windows-x64-v0.5.14.zip, 13.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>13.3 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-miner-only-windows-x64-v0.5.13.zip</span></summary>
-            <p>hacash-miner-only-windows-x64-v0.5.13.zip</p><code>3c5e4ecd72c979cd96307e146767c5cc1bcfe0b03c6eb8453f0a63c4d4380ef9</code>
-            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.13/hacash-miner-only-windows-x64-v0.5.13.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-miner-only-windows-x64-v0.5.14.zip</span></summary>
+            <p>hacash-miner-only-windows-x64-v0.5.14.zip</p><code>07af9864f1370482dd516034e73fe53f0e6be480bd215d050dfcc43193f9aea8</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-only-windows-x64-v0.5.14.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release -->
         <!-- release:only-linux --><div class="build">
-          <a id="btn-only-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.13/hacash-miner-only-linux-x86_64-v0.5.13.tar.gz" title="hacash-miner-only-linux-x86_64-v0.5.13.tar.gz" aria-label="Download hacash-miner-only-linux-x86_64-v0.5.13.tar.gz, 13.1 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>13.1 MB</small></a>
+          <a id="btn-only-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-only-linux-x86_64-v0.5.14.tar.gz" title="hacash-miner-only-linux-x86_64-v0.5.14.tar.gz" aria-label="Download hacash-miner-only-linux-x86_64-v0.5.14.tar.gz, 13.1 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>13.1 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-miner-only-linux-x86_64-v0.5.13.tar.gz</span></summary>
-            <p>hacash-miner-only-linux-x86_64-v0.5.13.tar.gz</p><code>948fb8976a1511abd0e880be09662968cb888cfec38a71602265f3cbc397b9dc</code>
-            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.13/hacash-miner-only-linux-x86_64-v0.5.13.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-miner-only-linux-x86_64-v0.5.14.tar.gz</span></summary>
+            <p>hacash-miner-only-linux-x86_64-v0.5.14.tar.gz</p><code>13d7dd2c716a348ceff952c3f934c037d1079fa7202e38b0118169cbedc87ee1</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.14/hacash-miner-only-linux-x86_64-v0.5.14.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release --></div>
     </section>

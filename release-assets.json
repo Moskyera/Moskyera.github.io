@@ -43,6 +43,24 @@
       "c00115d38ae64731b3ba5ada806539735ee41a05b7f3d7217109fe6becb0ef81"
     ]
   },
+  "v1.1.2-hub": {
+    "hpay-fast-pay-hub-v1.1.2-windows-x64.zip": [
+      8835832,
+      "3d28332ab2b0f5d2a67d42bafa991d04de503002b41212f90693c36b8c2cf294"
+    ],
+    "SHA256SUMS-hpay-fast-pay-hub-v1.1.2-windows-x64.txt": [
+      107,
+      "46f69219e04756e85f2c81d8291af72e2d3882b96fdc0946ecafe019567ada90"
+    ],
+    "hpay-fast-pay-hub-v1.1.2-linux-x64.tar.gz": [
+      9358159,
+      "31692f1a928bc8c4db036b1a4045a0dc8f8d105ff701db7703e180267423c0ef"
+    ],
+    "SHA256SUMS-hpay-fast-pay-hub-v1.1.2-linux-x64.txt": [
+      108,
+      "bd955be05a6e3ed99943c44fdd74f60cdbc8fb428deb0c35202371ac75737bfa"
+    ]
+  },
   "mainnet-v1.4.1-3": {
     "hacash-fullnode-windows-x64-mainnet-v1.4.1-3.zip": [
       2523503,
@@ -61,38 +79,38 @@
       "0a08c7b5a836d0d422bbcb4ba76246b5d7a4d31d3d77b33f9ac51ba1a6d72d8c"
     ]
   },
-  "v0.5.13": {
-    "hacash-miner-full-windows-x64-v0.5.13.zip": [
-      15831186,
-      "2ad71d1e51d2cb2c3b6f9a9c8107240d5a1aa283a26e2fcb38b4e099dcc88388"
+  "v0.5.14": {
+    "hacash-miner-full-windows-x64-v0.5.14.zip": [
+      15836319,
+      "08dba1249fd905e7ebd2daed62fedf20054d0d942992d0d610c6719d36135f5e"
     ],
-    "hacash-miner-full-windows-x64-v0.5.13.zip.sha256": [
+    "hacash-miner-full-windows-x64-v0.5.14.zip.sha256": [
       109,
-      "ec3c904bea3327f475ff3c62be17dd424ef9e34be98bdb8536d8222759885146"
+      "c76cc9a531f1bf7e06fe3b1a843383fb679acc1578ec664c37ec0b27f23a286b"
     ],
-    "hacash-miner-only-windows-x64-v0.5.13.zip": [
-      13252454,
-      "3c5e4ecd72c979cd96307e146767c5cc1bcfe0b03c6eb8453f0a63c4d4380ef9"
+    "hacash-miner-only-windows-x64-v0.5.14.zip": [
+      13257583,
+      "07af9864f1370482dd516034e73fe53f0e6be480bd215d050dfcc43193f9aea8"
     ],
-    "hacash-miner-only-windows-x64-v0.5.13.zip.sha256": [
+    "hacash-miner-only-windows-x64-v0.5.14.zip.sha256": [
       109,
-      "f10a26dbb6d3d771800606e48cae44b403dcd073d3f268a0289fb6cf2a6865f3"
+      "3859584c8ef7b59033772795b99adbb9927e7db12d9c41843bd2d36fe0f92f9c"
     ],
-    "hacash-miner-full-linux-x86_64-v0.5.13.tar.gz": [
-      15763599,
-      "ace1e23c2af5c5d7f3789044c4863c7c47c36e15087dd67cfffb37dbecf0668e"
+    "hacash-miner-full-linux-x86_64-v0.5.14.tar.gz": [
+      15769488,
+      "726ae128aae06582c7130f8341c8f29c0eabee72d82a3b35e9dd5793c8bee7c0"
     ],
-    "hacash-miner-full-linux-x86_64-v0.5.13.tar.gz.sha256": [
+    "hacash-miner-full-linux-x86_64-v0.5.14.tar.gz.sha256": [
       112,
-      "a7b870e379456e73dfeb306c27f0e632090438b3fd050ba3211662db0dc71ffb"
+      "d0bcd7296f1e40f3872203658fdf9dec17beab017fa331c9f4c18f806780ddb2"
     ],
-    "hacash-miner-only-linux-x86_64-v0.5.13.tar.gz": [
-      13080239,
-      "948fb8976a1511abd0e880be09662968cb888cfec38a71602265f3cbc397b9dc"
+    "hacash-miner-only-linux-x86_64-v0.5.14.tar.gz": [
+      13086870,
+      "13d7dd2c716a348ceff952c3f934c037d1079fa7202e38b0118169cbedc87ee1"
     ],
-    "hacash-miner-only-linux-x86_64-v0.5.13.tar.gz.sha256": [
+    "hacash-miner-only-linux-x86_64-v0.5.14.tar.gz.sha256": [
       112,
-      "c38820e83e80c34b7e04b377e5796f98999d5ed83f275ea6c9ad80172ed541a7"
+      "154272ff93456d261bff58859393de20a3fe63c1154789702857e3074693b852"
     ]
   },
   "pool-v0.2.5": {
