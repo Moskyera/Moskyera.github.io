@@ -118,7 +118,7 @@ chmod u+x hacash
 
       <h3>3. Check that the node is catching up</h3>
       <p>Keep the terminal open. On the same computer, open <code>http://127.0.0.1:8080/query/capabilities</code> in a browser. Check that <code>chain.mainnet</code> is true. Refresh after a short wait and watch <code>chain.height</code> increase toward the network height.</p>
-      <p>On builds that report <code>sync.fresh</code>, wait for it and <code>network.transaction_ready</code> to be true. Compare the latest height and block hash with an independent trusted node before connecting a Hub. The local API address is <code>http://127.0.0.1:8080</code>.</p>
+      <p>Wait for <code>sync.fresh</code> and <code>network.transaction_ready</code> to be true. Check that <code>peers.total</code> is positive. Zero inbound connections can be normal behind a router. Compare the latest height and block hash with an independent trusted node before connecting a Hub. Keep the HTTP API on loopback.</p>
     </section>
 
     <section id="help">

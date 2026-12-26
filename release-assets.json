@@ -39,40 +39,40 @@
       "b0d1e37fd42e9a22d28b1a978de4b4f4c26127366b3fae7a3fcf54380672107c"
     ]
   },
-  "v1.0.3-hub": {
-    "hpay-fast-pay-hub-v1.0.3-windows-x64.zip": [
-      6187553,
-      "74cee61aed09b7eeec586f223b992c675f4ae3844d469fc096952be3ff59e041"
+  "v1.1.0-hub": {
+    "hpay-fast-pay-hub-v1.1.0-windows-x64.zip": [
+      6200858,
+      "98d8336eadd600604c9499a48fe70b39051389db5a2af4b1e0fd51ec958a384e"
     ],
-    "SHA256SUMS-hpay-fast-pay-hub-v1.0.3-windows-x64.txt": [
+    "SHA256SUMS-hpay-fast-pay-hub-v1.1.0-windows-x64.txt": [
       107,
-      "2201b41972507b5fc2fde8ad3d6262d16c1e78740f47917257b76e7cb8eaa72b"
+      "693f3b7f433e2f84150f3ab59487aa568e33742c152be0083c498d77101cb963"
     ],
-    "hpay-fast-pay-hub-v1.0.3-linux-x64.tar.gz": [
-      6586437,
-      "eaea52a51e4e9b644907c1c4943d2a22baa36a871cc012f53f0dfcf27db95f70"
+    "hpay-fast-pay-hub-v1.1.0-linux-x64.tar.gz": [
+      6612787,
+      "16b33115612124b1adb904c4cfb7aa2ae4c795d91479f4993011d95724b678c9"
     ],
-    "SHA256SUMS-hpay-fast-pay-hub-v1.0.3-linux-x64.txt": [
+    "SHA256SUMS-hpay-fast-pay-hub-v1.1.0-linux-x64.txt": [
       108,
-      "ecc58a957cdf027ccbbd0f85d2417480b8e6b63a224a8d26b8020db5469a591a"
+      "da6cd7bc4a99ae49554db3b3a27c135aff45bca43f3a2a57200fc527b8c9de71"
     ]
   },
-  "node-v1.0.10-hpay.1": {
-    "hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip": [
-      4376770,
-      "79979eb2a9fae0a8751cffa938effe3c5f06867ee28ceddf37b0630e0c2d0c8c"
+  "node-v1.0.10-hpay.3": {
+    "hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.3.zip": [
+      4454084,
+      "af361554c843078d182fece662662fd701bf1f53d50e51fb75e3eba70e84e94a"
     ],
-    "hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip.sha256": [
+    "hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.3.zip.sha256": [
       135,
-      "951c66a49bc456c28185852c369363dff8692d74b383f4cbfb0159ce89fcd525"
+      "50b7bfa79a91e9d6020ee1b1f3a83fbe5ec6ebcabd938ca5a00108782e10d341"
     ],
-    "hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz": [
-      4186237,
-      "9501a0c9e7d37d4db634873184388515fb02042b8051ecb89376c3d271e50fa5"
+    "hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.3.tar.gz": [
+      4273193,
+      "8537453d9bb1f62cff60b1a4e3faba77b4afad2861bd876698a2357841fc599d"
     ],
-    "hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz.sha256": [
+    "hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.3.tar.gz.sha256": [
       138,
-      "1dea83888cf31e3ac4c5473fd9334aed6e53a74a6030b5d28632c84ab2d492cc"
+      "2ab2ec3393079e131c67c7d7c4c2bad2f91bfe3ef755874454c8f180e46701bf"
     ]
   },
   "v0.5.10": {
@@ -109,14 +109,14 @@
       "b20e791a4578d0ab7f099396616c7c508ee849e5df426f0bc54695824639b218"
     ]
   },
-  "pool-v0.2.2": {
-    "hbit-pool-linux-x86_64-pool-v0.2.2.tar.gz": [
-      11080076,
-      "225588e8e27987b521e1c99cfefa092141b1d77f3b1ad6176c8d8d4ebf452e5e"
+  "pool-v0.2.4": {
+    "hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz": [
+      10884070,
+      "61ec46a575d10d9318a92fe48fec2df175fb4b540c6a6901795d5c53c7fbe161"
     ],
-    "hbit-pool-linux-x86_64-pool-v0.2.2.tar.gz.sha256": [
+    "hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz.sha256": [
       108,
-      "7b7a6a2fc5840d5cd6c8d13e24c4df867dc0fdb6ec240723e904a02a279a58cf"
+      "41618477aa1819509b15563f729a3aba3c763643b7644bce2c874e3438c6cda7"
     ]
   },
   "v1.1.0-beta.2": {
