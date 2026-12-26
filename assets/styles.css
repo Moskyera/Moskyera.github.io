@@ -58,6 +58,12 @@ em { color: var(--gold); font-style: normal }
 .primary { display: inline-flex; align-items: center; justify-content: center; gap: 11px; background: var(--gold); color: #1a1102; padding: 16px 24px; border-radius: 12px; font-size: 1.04rem; font-weight: 700; margin-top: 32px }
 .primary:hover { background: #ffcb68; text-decoration: none }
 .primary .icon { stroke-width: 2.3 }
+.publisher { color: #d3cbbb; font-size: .9rem; line-height: 1.48; margin-top: 16px; max-width: 425px }
+.editions { display: flex; gap: 12px; margin-top: 22px; align-items: stretch }
+.editions .primary { margin: 0; width: auto; padding-inline: clamp(12px,1.8vw,25px) }
+.light-edition { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border: 1px solid #736146; border-radius: 12px; color: var(--gold); padding-inline: clamp(12px,1.7vw,22px); font-weight: 600 }
+.light-edition:hover { background: #312719; text-decoration: none }
+@media (max-width: 390px) { .editions { gap: 8px } .editions a { font-size: .92rem; gap: 6px } .editions .primary { flex-grow: 1 } }
 .meta { margin-top: 11px; font-size: .85rem; font-variant-numeric: tabular-nums }
 .alternatives { gap: 24px; margin-top: 14px; flex-wrap: wrap }
 .alternatives a { font-size: .93rem; min-height: 40px; gap: 8px; color: #e6e3dd }

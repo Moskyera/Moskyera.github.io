@@ -163,9 +163,17 @@ function render(config, source) {
             <a href="${url+checksum}">Download checksum file ${icon('external')}</a>
           </details>
         </div>`;
-      if (id === 'win-setup') {
+      if (id === 'win-setup' && !config.windowsFull) {
         fragments.featured = `<a class="primary" href="${href}">${icon('download')}Download for Windows</a>
         <p class="meta">Stable ${group.version} · Windows x64 · ${size}</p>`;
+      }
+      if (id === 'win-full') {
+        const light = items['win-setup'].name;
+        const lightSize = (assets[light][0]/1e6).toFixed(1);
+        fragments.featured = `<div class="editions">
+          <a class="primary" href="${href}" aria-label="Download HPAY Full for Windows with full node, ${size}">${icon('download')}Windows Full</a>
+          <a class="light-edition" href="${url+light}" aria-label="Download HPAY Light for Windows, ${lightSize} MB">${icon('download')}Light</a>
+        </div><p class="meta">Stable ${group.version} · Windows x64 · Full ${size} · Light ${lightSize} MB</p>`;
       }
       if (id === 'pool') {
         fragments['pool-commands'] = `<pre><code>curl -fLO ${href}

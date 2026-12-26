@@ -39,10 +39,13 @@
         <div class="intro">
           <p class="eyebrow"><span></span>Hacash software by Mosky</p>
           <h1 id="wallet-title">HPAY <em>Wallet</em></h1>
-          <p class="lead">Manage HAC, HACD and BTC on Hacash mainnet. HUSD is available on <a href="#android">Android</a>.</p>
-          <!-- release:featured --><a class="primary" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64-setup.exe"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg>Download for Windows</a>
-        <p class="meta">Stable v1.0.3 · Windows x64 · 13.2 MB</p><!-- /release -->
-          <div class="alternatives"><a href="#android"><svg aria-hidden="true" class="icon"><use href="#i-android"/></svg> Android</a><a href="#linux"><svg aria-hidden="true" class="icon"><use href="#i-linux"/></svg> Linux</a><a href="#windows">More options <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a></div>
+          <p class="lead">Send and receive HAC, HACD, HUSD and BTC on Hacash mainnet. Run your own node with Windows Full or connect to an existing one with Light.</p>
+          <p class="publisher">Windows installers are unsigned. You may see “Unknown publisher”. <a href="#verify">Verify the download</a> before installing manually.</p>
+          <!-- release:featured --><div class="editions">
+          <a class="primary" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/hacash-wallet-desktop-v1.1.2-x64-full-setup.exe" aria-label="Download HPAY Full for Windows with full node, 14.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg>Windows Full</a>
+          <a class="light-edition" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/hacash-wallet-desktop-v1.1.2-x64-setup.exe" aria-label="Download HPAY Light for Windows, 12.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg>Light</a>
+        </div><p class="meta">Stable v1.1.2 · Windows x64 · Full 14.3 MB · Light 12.3 MB</p><!-- /release -->
+          <div class="alternatives"><a href="#android"><svg aria-hidden="true" class="icon"><use href="#i-android"/></svg> Android</a><a href="#linux"><svg aria-hidden="true" class="icon"><use href="#i-linux"/></svg> Linux</a><a href="#windows">All packages <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a></div>
         </div>
         <figure>
           <a class="screen" href="assets/wallet-clear.png" aria-label="Enlarge the wallet dashboard with demo data">
@@ -59,29 +62,38 @@
         <div class="platforms">
         <article class="platform" id="windows">
           <h3><svg aria-hidden="true" class="icon"><use href="#i-windows"/></svg>Windows</h3>
-          <div class="platform-meta"><!-- release:desktop-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.0.3-desktop" aria-label="Release notes for v1.0.3-desktop">v1.0.3-desktop<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release --><span>x64</span></div>
-          <div class="downloads"><!-- release:win-full --><!-- /release --><!-- release:win-setup --><div class="build">
-          <a id="btn-win-setup" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64-setup.exe" title="hacash-wallet-desktop-v1.0.3-x64-setup.exe" aria-label="Download hacash-wallet-desktop-v1.0.3-x64-setup.exe, 13.2 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows installer</span><small>13.2 MB</small></a>
+          <p>Full includes the 1.4.1 DB1 node. Light, MSI and portable use an existing node. Choose one package and back up your wallet first.</p>
+          <p class="caution">Manual installation only. These files have no Authenticode signature. Check the SHA-256 and GitHub build provenance.</p>
+          <div class="platform-meta"><!-- release:desktop-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.1.2-desktop" aria-label="Release notes for v1.1.2-desktop">v1.1.2-desktop<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release --><span>x64</span></div>
+          <div class="downloads"><!-- release:win-full --><div class="build">
+          <a id="btn-win-full" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/hacash-wallet-desktop-v1.1.2-x64-full-setup.exe" title="hacash-wallet-desktop-v1.1.2-x64-full-setup.exe" aria-label="Download hacash-wallet-desktop-v1.1.2-x64-full-setup.exe, 14.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Full installer</span><small>14.3 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.0.3-x64-setup.exe</span></summary>
-            <p>hacash-wallet-desktop-v1.0.3-x64-setup.exe</p><code>1cf9db8d91753b02217709f9b13eec315b91177c6b69df99efdaf9e18c29ea74</code>
-            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/SHA256SUMS-v1.0.3-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.1.2-x64-full-setup.exe</span></summary>
+            <p>hacash-wallet-desktop-v1.1.2-x64-full-setup.exe</p><code>c8d7b43efd27ea7bf038bb9df2eaa6dcfd51db148a213a6303434c169a46a0ab</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/SHA256SUMS-v1.1.2-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release --><!-- release:win-setup --><div class="build">
+          <a id="btn-win-setup" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/hacash-wallet-desktop-v1.1.2-x64-setup.exe" title="hacash-wallet-desktop-v1.1.2-x64-setup.exe" aria-label="Download hacash-wallet-desktop-v1.1.2-x64-setup.exe, 12.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Light installer</span><small>12.3 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.1.2-x64-setup.exe</span></summary>
+            <p>hacash-wallet-desktop-v1.1.2-x64-setup.exe</p><code>09b93885bb6d350244dad3d64e369985f5e81b0009f7f6ce463fc0e3748c6696</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/SHA256SUMS-v1.1.2-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release -->
           <!-- release:win-msi --><div class="build">
-          <a id="btn-win-msi" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64.msi" title="hacash-wallet-desktop-v1.0.3-x64.msi" aria-label="Download hacash-wallet-desktop-v1.0.3-x64.msi, 18.5 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>MSI installer</span><small>18.5 MB</small></a>
+          <a id="btn-win-msi" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/hacash-wallet-desktop-v1.1.2-x64.msi" title="hacash-wallet-desktop-v1.1.2-x64.msi" aria-label="Download hacash-wallet-desktop-v1.1.2-x64.msi, 18.6 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>MSI installer</span><small>18.6 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.0.3-x64.msi</span></summary>
-            <p>hacash-wallet-desktop-v1.0.3-x64.msi</p><code>50984fe66f744c24594d050fbc9b00950fecd72bc89841bd56ea06c146e267e5</code>
-            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/SHA256SUMS-v1.0.3-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.1.2-x64.msi</span></summary>
+            <p>hacash-wallet-desktop-v1.1.2-x64.msi</p><code>5b9f13c9af293cc91ee9824bd3c720bb21941b0fdd9c34aced63a89b391fa507</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/SHA256SUMS-v1.1.2-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release -->
           <!-- release:win-portable --><div class="build">
-          <a id="btn-win-portable" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64-portable.exe" title="hacash-wallet-desktop-v1.0.3-x64-portable.exe" aria-label="Download hacash-wallet-desktop-v1.0.3-x64-portable.exe, 48.6 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Portable EXE</span><small>48.6 MB</small></a>
+          <a id="btn-win-portable" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/hacash-wallet-desktop-v1.1.2-x64-portable.exe" title="hacash-wallet-desktop-v1.1.2-x64-portable.exe" aria-label="Download hacash-wallet-desktop-v1.1.2-x64-portable.exe, 43.7 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Portable EXE</span><small>43.7 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.0.3-x64-portable.exe</span></summary>
-            <p>hacash-wallet-desktop-v1.0.3-x64-portable.exe</p><code>3c69d5812674d25f973a896d26ab1e2e2ea88115e9f4bf01d2f87656948a7178</code>
-            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/SHA256SUMS-v1.0.3-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.1.2-x64-portable.exe</span></summary>
+            <p>hacash-wallet-desktop-v1.1.2-x64-portable.exe</p><code>8383426ab928440d01818af74ffa61372daa3cbe7ec00a14654e28f6cf7c184f</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/SHA256SUMS-v1.1.2-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release --></div>
         </article>
@@ -100,29 +112,30 @@
         </article>
         <article class="platform" id="linux">
           <h3><svg aria-hidden="true" class="icon"><use href="#i-linux"/></svg>Linux</h3>
-          <div class="platform-meta"><!-- release:linux-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.0.3-desktop" aria-label="Release notes for v1.0.3-desktop">v1.0.3-desktop<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release --><span>x64</span></div>
+          <p>Choose AppImage, Debian or portable. Use an existing node or the <a href="#node">standalone full node</a>. The portable binary requires GTK 3 and WebKitGTK 4.1.</p>
+          <div class="platform-meta"><!-- release:linux-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.1.2-desktop" aria-label="Release notes for v1.1.2-desktop">v1.1.2-desktop<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release --><span>x64</span></div>
           <div class="downloads"><!-- release:linux-appimage --><div class="build">
-          <a id="btn-linux-appimage" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64.AppImage" title="hacash-wallet-desktop-v1.0.3-x64.AppImage" aria-label="Download hacash-wallet-desktop-v1.0.3-x64.AppImage, 95.7 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>AppImage</span><small>95.7 MB</small></a>
+          <a id="btn-linux-appimage" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/hacash-wallet-desktop-v1.1.2-x64.AppImage" title="hacash-wallet-desktop-v1.1.2-x64.AppImage" aria-label="Download hacash-wallet-desktop-v1.1.2-x64.AppImage, 95.5 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>AppImage</span><small>95.5 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.0.3-x64.AppImage</span></summary>
-            <p>hacash-wallet-desktop-v1.0.3-x64.AppImage</p><code>4c84146362703c390d1b8d3f8d0fa8f1e723a8eca24f15d74923eb8ca7ae5859</code>
-            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/SHA256SUMS-v1.0.3-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.1.2-x64.AppImage</span></summary>
+            <p>hacash-wallet-desktop-v1.1.2-x64.AppImage</p><code>8d20ac16e9cbb2bd93e19947b855c230bdb17e53021eac3a5183e4e65c1bc93c</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/SHA256SUMS-v1.1.2-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release -->
           <!-- release:linux-deb --><div class="build">
-          <a id="btn-linux-deb" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64.deb" title="hacash-wallet-desktop-v1.0.3-x64.deb" aria-label="Download hacash-wallet-desktop-v1.0.3-x64.deb, 19.7 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Debian / Ubuntu</span><small>19.7 MB</small></a>
+          <a id="btn-linux-deb" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/hacash-wallet-desktop-v1.1.2-x64.deb" title="hacash-wallet-desktop-v1.1.2-x64.deb" aria-label="Download hacash-wallet-desktop-v1.1.2-x64.deb, 18.6 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Debian / Ubuntu</span><small>18.6 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.0.3-x64.deb</span></summary>
-            <p>hacash-wallet-desktop-v1.0.3-x64.deb</p><code>038708e2708a25506addc9da3198ee01dfaf9529988a13311d6f9b142e72a7e8</code>
-            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/SHA256SUMS-v1.0.3-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.1.2-x64.deb</span></summary>
+            <p>hacash-wallet-desktop-v1.1.2-x64.deb</p><code>1800c6930459cfafbe38a5ad7c72818284267ac4f30f0c58d3b2cfdd435b524c</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/SHA256SUMS-v1.1.2-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release -->
           <!-- release:linux-portable --><div class="build">
-          <a id="btn-linux-portable" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64-portable" title="hacash-wallet-desktop-v1.0.3-x64-portable" aria-label="Download hacash-wallet-desktop-v1.0.3-x64-portable, 51.1 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Portable binary</span><small>51.1 MB</small></a>
+          <a id="btn-linux-portable" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/hacash-wallet-desktop-v1.1.2-x64-portable" title="hacash-wallet-desktop-v1.1.2-x64-portable" aria-label="Download hacash-wallet-desktop-v1.1.2-x64-portable, 47.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Portable binary</span><small>47.3 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.0.3-x64-portable</span></summary>
-            <p>hacash-wallet-desktop-v1.0.3-x64-portable</p><code>ed4abf744b3b834d6c3d9a6afc88dd4c0de32c091d4ca8f7360a027b8b5a272b</code>
-            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/SHA256SUMS-v1.0.3-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.1.2-x64-portable</span></summary>
+            <p>hacash-wallet-desktop-v1.1.2-x64-portable</p><code>90d26275108793b82fc48033a372a57dc6d75f0ff6334a23f7d0716919486950</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-desktop/SHA256SUMS-v1.1.2-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release --></div>
         </article>
@@ -132,11 +145,12 @@
         <details class="note"><summary>Using HUSD and your own node</summary>
           <p>Choose HUSD on Hacash mainnet. Check asset #1027, the address and the fee in HAC before sending. The QR contains only the address. It does not choose the asset or bridge funds from another network.</p>
           <p>The default public node uses plain HTTP. Network observers can see address queries. For privacy, use your own synchronized local node or a trusted HTTPS endpoint.</p>
-          <p>For a local node, <a href="#node">download the standalone package</a> and check synchronization before selecting it. Keep the node separate from Miner Full.</p>
+          <p>In Windows Full, open <strong>Full Node</strong> and select <strong>Start my node</strong>. Wait for synchronization before choosing <strong>Use my full node</strong>. Stop this node before launching Miner Full.</p>
+          <p>If you tried an earlier 1.1.2 build, your version number may already match. Back up your encrypted wallet offline and install this release manually.</p>
           <p><a href="https://github.com/Moskyera/hacash-wallet/blob/main/docs/desktop-1.1.md">Read the HPAY guide for node setup, backups and recovery</a></p>
         </details>
-        <details class="note"><summary>Experimental wallet features</summary>
-          <p>The AI Agent Wallet pilot in supported builds can spend real HAC. Each payment needs your passphrase and approval in the wallet window. A channel can hold up to 10 HAC, and closing it requires the Hub to co-sign. Quantum Lab is experimental. Keep it off mainnet.</p>
+        <details class="note"><summary>Mainnet support and payment channels</summary>
+          <p>Use L1 transfers. Desktop 1.1.2 excludes the experimental Agent mainnet pilot. Keep Fast Pay channels unfunded. The <a href="#hub">Fast Pay Hub</a> needs a node with additional APIs. Keep Quantum Lab off mainnet.</p>
         </details>
       </section>
 
@@ -246,7 +260,9 @@
         <p>Expand <strong>SHA-256</strong> below your download for the expected hash and the release checksum file. Run the command in your downloads folder using the exact filename, or use the local checker below.</p>
         <div class="commands"><div><h3>Windows PowerShell</h3><code>Get-FileHash -Algorithm SHA256 .\FILENAME</code></div>
         <div><h3>Linux</h3><code>sha256sum FILENAME</code></div></div>
-        <p>If any digit differs, stop. A matching checksum confirms the file matches the release. It does not authenticate the publisher. For the standalone node, miner and pool, also check build provenance with <code>gh attestation verify FILENAME --repo Moskyera/fullnodedev</code>.</p>
+        <p>If any digit differs, stop. A matching checksum confirms the file matches the release. It does not authenticate the publisher. Verify the build provenance using the GitHub CLI.</p>
+        <div class="commands"><div><h3>HPAY desktop or Android</h3><code>gh attestation verify FILENAME --repo Moskyera/hacash-wallet</code></div>
+        <div><h3>Node, miner or pool</h3><code>gh attestation verify FILENAME --repo Moskyera/fullnodedev</code></div></div>
         <div id="checker" hidden>
           <label for="package">Choose a downloaded installer or archive</label>
           <input type="file" id="package" aria-describedby="local-only">

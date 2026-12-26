@@ -163,6 +163,9 @@ test('stable Windows Full and Light share one manifest and do not depend on eith
   assert.equal(rendered.beta,'');
   assert.equal(rendered.linuxBeta,'');
   assert.ok(rendered.featured.includes('hacash-wallet-desktop-v1.1.2-x64-setup.exe'));
+  assert.ok(rendered.featured.includes('hacash-wallet-desktop-v1.1.2-x64-full-setup.exe'));
+  assert.ok(rendered.featured.includes('Windows Full'));
+  assert.ok(rendered.featured.includes('Light'));
   for (const [id,ext,label] of [['win-setup','-setup.exe','Light installer'],['win-full','-full-setup.exe','Full installer']]) {
     const name = 'hacash-wallet-desktop-v1.1.2-x64'+ext;
     assert.ok(rendered[id].includes('/download/v1.1.2-desktop/'+name+'"'));
