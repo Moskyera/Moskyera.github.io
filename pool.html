@@ -38,63 +38,65 @@
     <p class="eyebrow"><span></span>Operator guide · Linux x86_64</p>
     <h1>Run an <em>HBIT pool</em></h1>
     <p class="lead">Host a PPLNS mining pool alongside your own Hacash full node. The server validates shares, submits blocks and settles payouts.</p>
-    <aside class="notice"><strong>Before taking miners’ funds</strong>
-      <p>The bundled DB8 node could not establish a fresh mainnet connection in our test. Do not connect miners or enable payouts until the tip and block hash match a trusted independent source.</p>
-      <p>Use an always-on server with at least 10 GB of free space, a reward address you control and a strong passphrase backed up offline. Read the bundled <code>POOL-OPERATOR.md</code> before opening the service to other miners.</p>
+    <aside class="notice"><strong>Start with a private trial</strong>
+      <p>These steps set up a new pool with Hacash 1.4.1 on DB1. Mainnet block discovery and payouts have not been tested end to end. Before connecting miners, verify the chain height and hash independently.</p>
+      <p>Use a dedicated account, Bash, Python 3.8+ and at least 10 GB of free space. Track disk usage as the chain grows. For upgrades, read <code>DEPLOY.md</code> first. Preserve the existing wallet, ledger, settlement lock and password. Never reuse DB8 chain data.</p>
     </aside>
     <section>
       <h2>1. Download and verify</h2>
-      <!-- release:pool-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/pool-v0.2.4" aria-label="Release notes for pool-v0.2.4">pool-v0.2.4<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
+      <!-- release:pool-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/pool-v0.2.5" aria-label="Release notes for pool-v0.2.5">pool-v0.2.5<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
       <div class="downloads"><!-- release:pool --><div class="build">
-          <a id="btn-pool" href="https://github.com/Moskyera/fullnodedev/releases/download/pool-v0.2.4/hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz" title="hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz" aria-label="Download hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz, 10.9 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>10.9 MB</small></a>
+          <a id="btn-pool" href="https://github.com/Moskyera/fullnodedev/releases/download/pool-v0.2.5/hbit-pool-linux-x86_64-pool-v0.2.5.tar.gz" title="hbit-pool-linux-x86_64-pool-v0.2.5.tar.gz" aria-label="Download hbit-pool-linux-x86_64-pool-v0.2.5.tar.gz, 9.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>9.3 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz</span></summary>
-            <p>hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz</p><code>61ec46a575d10d9318a92fe48fec2df175fb4b540c6a6901795d5c53c7fbe161</code>
-            <a href="https://github.com/Moskyera/fullnodedev/releases/download/pool-v0.2.4/hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hbit-pool-linux-x86_64-pool-v0.2.5.tar.gz</span></summary>
+            <p>hbit-pool-linux-x86_64-pool-v0.2.5.tar.gz</p><code>8da71187517f89d5e39931de8a6567949abb1bce2c7f68c12f1bf10af8d65189</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/pool-v0.2.5/hbit-pool-linux-x86_64-pool-v0.2.5.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release --></div>
       <p>Use the download above or run the following in a new, empty directory. The last command requires the GitHub CLI and checks build provenance.</p>
-      <!-- release:pool-commands --><pre><code>curl -fLO https://github.com/Moskyera/fullnodedev/releases/download/pool-v0.2.4/hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz
-curl -fLO https://github.com/Moskyera/fullnodedev/releases/download/pool-v0.2.4/hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz.sha256
-sha256sum -c hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz.sha256
-gh attestation verify hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz --repo Moskyera/fullnodedev</code></pre><!-- /release -->
+      <!-- release:pool-commands --><pre><code>curl -fLO https://github.com/Moskyera/fullnodedev/releases/download/pool-v0.2.5/hbit-pool-linux-x86_64-pool-v0.2.5.tar.gz
+curl -fLO https://github.com/Moskyera/fullnodedev/releases/download/pool-v0.2.5/hbit-pool-linux-x86_64-pool-v0.2.5.tar.gz.sha256
+sha256sum -c hbit-pool-linux-x86_64-pool-v0.2.5.tar.gz.sha256
+gh attestation verify hbit-pool-linux-x86_64-pool-v0.2.5.tar.gz --repo Moskyera/fullnodedev</code></pre><!-- /release -->
       <p>If either verification fails, stop. The SHA-256 file alone cannot prove who produced the archive. Extract the verified package.</p>
-      <!-- release:extract --><pre><code>tar -xzf hbit-pool-linux-x86_64-pool-v0.2.4.tar.gz
+      <!-- release:extract --><pre><code>tar -xzf hbit-pool-linux-x86_64-pool-v0.2.5.tar.gz
 cd hbit-pool-linux-x86_64</code></pre><!-- /release -->
       <p>The folder contains the full node, <code>hbit-pool-server</code>, <code>hbit-pool-payout</code>, setup checks, systemd units and operator documentation.</p>
     </section>
     <section>
       <h2>2. Set your reward address</h2>
-      <p>These steps run the node and pool on one machine. For a fresh install, restrict the example's HTTP server to loopback before starting it. Keep <code>fast_sync = false</code> and check that <code>bind = 127.0.0.1</code> under <code>[server]</code>. Leave the API token unset for this local setup only. Use a dedicated machine with trusted local accounts.</p>
+      <p>In terminal A, use a fresh folder. The supplied configuration keeps the node API on <code>127.0.0.1:8080</code>. This API has no authentication. Leave it on loopback and use trusted local accounts only.</p>
       <pre><code>umask 077
-test ! -e hacash.config.ini &amp;&amp; sed -E -e 's/^[[:space:]]*bind[[:space:]]*=.*/bind = 127.0.0.1/' -e 's/^[[:space:]]*api_token[[:space:]]*=.*/; api_token =/' hacash.config.ini.example &gt; hacash.config.ini
+cp -n hacash.config.ini.example hacash.config.ini
 nano hacash.config.ini</code></pre>
-      <p>Set <code>reward</code> under <code>[miner]</code> to your own public Hacash mainnet address beginning with <code>1</code>. Verify every character. Never paste a private key here.</p>
-      <p>In Bash, enter the pool wallet passphrase when prompted. Keep this terminal open for the pool server.</p>
-      <pre><code>read -rs -p "Pool passphrase: " HBIT_WALLET_PASSWORD
-echo
-export HBIT_WALLET_PASSWORD
+      <p>Set <code>reward</code> under <code>[miner]</code> to your own public Hacash mainnet address beginning with <code>1</code>. Verify every character. HBIT sends pool rewards to its own settlement wallet. Never put a private key or password in the INI file.</p>
+      <p>With a private editor, create <code>$HOME/.hbit-passphrase</code> containing a strong, unique passphrase on one line. Keep it outside the extracted folder and back it up offline. Keep this terminal open for the pool server.</p>
+      <pre><code>chmod 600 "$HOME/.hbit-passphrase"
+unset HBIT_WALLET_PASSWORD HBIT_NODE_API_TOKEN HACASH_DATA_DIR
+export HBIT_WALLET_PASSWORD_FILE="$HOME/.hbit-passphrase"
 ./SETUP-POOL.sh</code></pre>
       <p>Resolve every failed check before proceeding. See the operator guide for running the service with a protected password file.</p>
     </section>
     <section>
       <h2>3. Synchronize before mining</h2>
-      <p>In a second terminal, start the node from the same directory.</p>
-      <pre><code>./hacash</code></pre>
-      <p>In the first terminal, wait for the local node. Confirm that the log reports <code>all blocks sync finished</code> and check the height against the current network before starting the pool. Work on old blocks earns nothing.</p>
+      <p>In terminal B, open the same folder without pool credentials. Always use the launcher for synchronous writes to its separate <code>hbit-mainnet-db1</code> folder.</p>
+      <pre><code>unset HACASH_DATA_DIR
+./START-NODE.sh</code></pre>
+      <p>In terminal A, wait for the mainnet block-one check, a recent chain tip and a matching work template. Zero means no timeout. Compare the printed height and hash with an independent source. Stop if they differ.</p>
       <pre><code>./hbit-wait-for-node.sh http://127.0.0.1:8080 0</code></pre>
     </section>
     <section>
       <h2>4. Start the mainnet pool on loopback</h2>
       <p>Start on loopback so only this machine can connect. The example uses <code>20</code> for <code>share_bits</code> and a settlement interval of 300 seconds. Follow the server’s guidance if current difficulty requires a different value.</p>
-      <pre><code>./hbit-pool-server http://127.0.0.1:8080 pool-wallet.key 127.0.0.1:9777 20 mainnet 300</code></pre>
+      <pre><code>test -n "${HBIT_WALLET_PASSWORD_FILE:-}" &amp;&amp; \
+  ./hbit-pool-server http://127.0.0.1:8080 pool-wallet.key 127.0.0.1:9777 20 mainnet 300</code></pre>
       <p>Only the listener is local. Mainnet payouts spend real HAC. Verify the payout address and first-run output. Stop the service and keep a protected offline backup of <code>pool-wallet.key</code>, <code>pool-wallet.key.state.json</code> and <code>pool-wallet.key.settle.lock</code> together. Never delete the lock to clear an accounting halt. Follow the operator guide before resuming payments.</p>
     </section>
     <section>
       <h2>5. Connect miners</h2>
       <p>Follow the deployment instructions in the archive to expose the mining listener on your chosen interface. Keep the node API private. Miners select <strong>Pool (RPC)</strong> in the <a href="index.html#miner">HAC Miner Panel</a>, enter <code>your-host:9777</code> and use their own Hacash address as the worker.</p>
       <p>Check the pool’s <code>/terms</code> endpoint for the actual PPLNS window, fees, payout threshold and maturity rules on your server.</p>
-      <a class="guide" href="https://github.com/Moskyera/fullnodedev/blob/pool-v0.2.4/docs/POOL-OPERATOR.md">Full operator guide <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+      <a class="guide" href="https://github.com/Moskyera/fullnodedev/blob/pool-v0.2.5/docs/POOL-OPERATOR.md">Full operator guide <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
     </section>
   </main>
   <footer class="wrap bottom">

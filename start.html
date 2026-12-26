@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0c0d">
   <title>HAC Miner &amp; Full Node setup · Mosky</title>
-  <meta name="description" content="Start HAC Miner Full or Miner Only, join an HBIT pool, or run the standalone HPAY-compatible Hacash node on Windows and Linux.">
+  <meta name="description" content="Set up HAC Miner 0.5.13 Full or Miner Only, join an HBIT pool, or run the standalone Hacash 1.4.1 DB1 node on Windows and Linux.">
   <link rel="icon" href="assets/hpay-mark.png">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/start.css">
@@ -37,7 +37,7 @@
     <a class="back" href="index.html">← All downloads</a>
     <p class="eyebrow"><span></span>First run · Windows &amp; Linux x64</p>
     <h1>Set up a <em>miner or node</em></h1>
-    <aside class="notice"><strong>Check mainnet connectivity first</strong><p>The legacy DB8 node could not synchronize through the current bootstrap peers in our test. These instructions describe the DB8 packages. Do not mine on a stale tip or use it for payments. Keep any DB1 node in a separate folder.</p></aside>
+    <aside class="notice"><strong>Choose one local node</strong><p>Miner Full includes Hacash 1.4.1 (DB1). For solo HAC mining, start with Full and skip the standalone download. Keep each installation in a separate writable folder. Never reuse another node’s database or configuration.</p></aside>
     <nav class="route-links" aria-label="Setup guides">
       <a href="#miner"><svg aria-hidden="true" class="icon"><use href="#i-miner"/></svg> HAC Miner</a>
       <a href="#node"><svg aria-hidden="true" class="icon"><use href="#i-node"/></svg> Full Node</a>
@@ -46,7 +46,7 @@
 
     <section id="miner">
       <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-miner"/></svg><h2>Start HAC Miner</h2></div>
-      <p>For a first solo setup, choose <strong>Full</strong>. It already includes the node. Choose <strong>Miner only</strong> to use a running mining node or join a pool.</p>
+      <p>For <strong>HAC Miner 0.5.13</strong>, choose <strong>Full</strong> to mine HAC on your own node. <strong>Miner Only</strong> includes the panel and workers for an existing mining node or a payout pool.</p>
       <a class="guide" href="index.html#miner">Choose a miner download <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
 
       <h3>1. Extract the whole archive</h3>
@@ -55,75 +55,83 @@
         <article>
           <h4><svg aria-hidden="true" class="icon"><use href="#i-windows"/></svg> Windows 10 or 11</h4>
           <p>Right-click the ZIP, select <strong>Extract All</strong> and open the folder containing <code>miner-panel.exe</code>.</p>
-          <p>For Full, double-click <code>SETUP.bat</code>. For Miner only, use <code>SETUP-MINER.bat</code>. Answer <strong>Y</strong> to open the panel.</p>
+          <p>For Full, double-click <code>SETUP.bat</code>. For Miner Only, use <code>SETUP-MINER.bat</code>. Answer <strong>Y</strong> when asked to open the panel.</p>
           <p>Next time, open <code>START-MINER-PANEL.bat</code>.</p>
         </article>
         <article>
           <h4><svg aria-hidden="true" class="icon"><use href="#i-linux"/></svg> Linux desktop</h4>
-          <p>Extract the TAR.GZ. Open a terminal in <code>hacash-miner-full-linux-x86_64</code> or <code>hacash-miner-only-linux-x86_64</code>, beside <code>miner-panel</code>.</p>
+          <p>Extract the TAR.GZ. Open a terminal in the folder containing <code>miner-panel</code> and run the setup script for either package.</p>
           <pre><code>bash SETUP-LINUX.sh</code></pre>
           <p>Review any library prompts and open the panel when asked. For later launches, run <code>bash START-MINER-PANEL.sh</code>.</p>
         </article>
       </div>
 
       <h3>2. Choose your hardware in Settings</h3>
-      <p>For <strong>HAC blocks</strong>, start in <strong>Simple</strong> mode. Check the detected GPU. The release uses OpenCL, which needs a compatible graphics driver. In <strong>Advanced</strong>, select your card and <strong>GPU only</strong>. For CPU mining, choose <strong>No GPU</strong> and at least one CPU thread.</p>
+      <p>Choose <strong>HAC blocks</strong> in <strong>Simple</strong> mode. For GPU mining, check the detected card and install its OpenCL driver if needed. For CPU mining, select <strong>No GPU</strong> and at least one CPU thread. Both packages include <code>poworker-cpu</code>, which runs without OpenCL.</p>
       <details class="instructions">
-        <summary>Mining HACD diamonds instead?</summary>
-        <p>Choose <strong>HACD diamonds + bids</strong>. Under <strong>Advanced</strong>, select at least one CPU thread. HACD uses a full node and CPU. GPU tuning and HAC payout pools do not apply.</p>
-        <p>Choose <strong>Full node on this PC</strong> with Full, or <strong>Full node on another PC</strong> for an existing diamond mining node. Use your own public signing address beginning with <code>1</code> for the reward. A panel hint suggesting <code>3</code> is incorrect for this build.</p>
-        <p><strong>Automatic bids spend real HAC.</strong> Use the dedicated bid account password and review the minimum, maximum and bid step in HAC before starting. The bid account needs a balance. Protect the node configuration, which stores the password. Verify the settings on the actual node and restart it after changes.</p>
+        <summary>HACD requires a separate mining node</summary>
+        <p><strong>Miner Full does not support local HACD bidding on its DB1 node.</strong> The standalone package also ships with mining disabled. Only continue if you already have a compatible diamond mining node with bidding configured.</p>
+        <p>Choose <strong>HACD diamonds + bids</strong> and <strong>Full node on another PC</strong>. Enter that node’s mining API address. Under <strong>Advanced</strong>, choose at least one CPU thread. HACD uses the CPU and cannot use an HAC payout pool.</p>
+        <p><strong>Automatic bids spend real HAC.</strong> Check the public reward address, bid limits and bid step on the remote node. The operator of that node controls the bids and the reward destination.</p>
       </details>
 
       <h3>3. Connect and set your payout address</h3>
       <p>For HAC, select your connection under <strong>Connection and Rewards</strong>.</p>
       <dl class="choices">
         <dt>Solo with Full</dt>
-        <dd>Choose <strong>With my own full node</strong>. Leave <code>127.0.0.1:8080</code> for a fresh setup. The panel starts the bundled node when needed.</dd>
+        <dd>Stop any standalone or HPAY wallet node and let it exit. Choose <strong>With my own full node</strong>. Keep <code>127.0.0.1:8080</code> free for the bundled node. The panel starts it with <code>hacash-db1.ini</code> and stores its chain in <code>hacash_mainnet_db1</code>.</dd>
         <dt>Existing mining node</dt>
-        <dd>Start and sync that node first. With Miner only, choose <strong>No node, to a pool</strong> and enter its mining API address, such as <code>127.0.0.1:8080</code> on this PC. Check the reward address in the running node’s <code>hacash.config.ini</code>. That node decides who receives block rewards.</dd>
+        <dd>Start and sync that node first. With Miner Only, choose <strong>No node, to a pool</strong> and enter the mining API host and port. Confirm that the running node has HAC mining enabled and check its <code>[miner]</code> reward address. The node decides who receives block rewards.</dd>
         <dt>HBIT payout pool</dt>
         <dd>Choose <strong>No node, to a pool</strong> and enter the operator’s host and port, for example <code>pool.example:9777</code>. Replace the example with the real address. Use <strong>Test connection</strong> and check the payout terms. A work relay or a plain node does not pay individual workers.</dd>
       </dl>
-      <p>In <strong>Reward wallet</strong>, paste your public Hacash receive address. Check it against your wallet. Never enter private keys or recovery words here. A pool receives this address to credit your shares.</p>
+      <p>In <strong>Reward wallet</strong>, paste your public Hacash receiving address beginning with <code>1</code>. Check it against your wallet. Never enter a private key or recovery phrase here. A payout pool uses the address to credit your shares.</p>
 
       <h3>4. Save, start and check the dashboard</h3>
-      <p>Choose <strong>Save settings</strong>. If a local node is already running, restart it after changing its reward address. Review <strong>Setup checks</strong> and select <strong>Start mining</strong>. A fresh solo node can take hours to sync. Leave the panel open while it catches up.</p>
+      <p>Choose <strong>Save settings</strong>. If you changed the reward address on a running node, restart that node. Review <strong>Setup checks</strong> and select <strong>Start mining</strong>.</p>
+      <p>For solo HAC, leave the panel open while DB1 syncs. This can take hours. The worker waits for mainnet peers, a recent chain tip and a mining job that pays your selected address.</p>
       <p>Look for new work and a nonzero hashrate on the <strong>Dashboard</strong>. For pool mining, check accepted shares as well. Choose <strong>Stop</strong> to stop the worker before changing settings.</p>
+      <details class="instructions">
+        <summary>Stop the bundled node separately</summary>
+        <p>Stopping the worker can leave the node running. For Windows, press <strong>Ctrl+C</strong> in the node’s own console. For Linux, identify the <code>fullnode</code> process launched from this folder with <code>hacash-db1.ini</code> and send only that process an interrupt (SIGINT). Wait for its exit before restarting or moving the data folder.</p>
+      </details>
+      <p>Read the 0.5.13 package notes for <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.13/README-RELEASE.txt">Full on Windows</a>, <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.13/README-LINUX-RELEASE.txt">Full on Linux</a>, <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.13/README-MINER-ONLY.txt">Miner Only on Windows</a> or <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.13/README-LINUX-MINER-ONLY.txt">Miner Only on Linux</a>.</p>
       <div class="route-links"><a href="#help">Troubleshooting</a><a href="pool.html">Host an HBIT pool <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a></div>
     </section>
 
     <section id="node">
       <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-node"/></svg><h2>Run the standalone Full Node</h2></div>
-      <p>Choose this package for a local Hacash node or Fast Pay Hub. Mining is disabled in its example configuration. No reward address, wallet password or GPU is needed.</p>
+      <p>Use <strong>Hacash 1.4.1 (DB1)</strong>, package <code>mainnet-v1.4.1-3</code>, to run a local mainnet node. Mining is disabled. You need no reward address, wallet password or GPU.</p>
+      <aside class="notice"><strong>Fast Pay Hub is unsupported on this node</strong><p>The standalone DB1 node provides <code>/status</code>. It lacks the capabilities API required by the legacy HPAY Fast Pay Hub.</p></aside>
       <a class="guide" href="index.html#node">Choose a node download <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
 
       <h3>1. Prepare a separate folder</h3>
-      <p><a href="index.html#verify">Verify the archive</a>, then extract it into a new folder. The standalone node uses database version 8. The node bundled with HPAY Wallet 1.1 uses version 1. Never point them at the same data folder. Back up existing node data before upgrades.</p>
+      <p><a href="index.html#verify">Verify the archive</a>, then extract it to a new folder on a local disk. Keep the included <code>hacash-db1.ini</code>, launcher and <code>bin</code> folder together. The node creates <code>hacash_mainnet_db1</code> beside the launcher.</p>
 
-      <h3>2. Create the configuration and run</h3>
-      <p>Open your terminal in the folder containing <code>hacash.config.ini.example</code>. Copy the example once. On later starts, run only the final command.</p>
-      <details class="instructions">
-        <summary>Sync without accepting incoming peers</summary>
-        <p>In HPAY.4 or newer, edit <code>hacash.config.ini</code> after copying it and before launching the node. Under <code>[node]</code>, add <code>not_accept_nodes = true</code>. Leave the boot addresses and <code>not_find_nodes = false</code> in place. The node can then sync through outbound connections without opening the incoming P2P port.</p>
-      </details>
-      <div class="node-commands">
-        <h4><svg aria-hidden="true" class="icon"><use href="#i-windows"/></svg> Windows PowerShell</h4>
-        <p>Open <code>hpay-compatible-hacash-fullnode-windows-x64</code> in File Explorer. Type <code>powershell</code> in its address bar and press Enter.</p>
-        <pre><code>if (-not (Test-Path .\hacash.config.ini)) {
-  Copy-Item .\hacash.config.ini.example .\hacash.config.ini
-}
-.\hacash.exe</code></pre>
-        <h4><svg aria-hidden="true" class="icon"><use href="#i-linux"/></svg> Linux</h4>
-        <p>Open a terminal in <code>hpay-compatible-hacash-fullnode-linux-x86_64</code>.</p>
-        <pre><code>cp -n hacash.config.ini.example hacash.config.ini
-chmod u+x hacash
-./hacash</code></pre>
+      <h3>2. Use the launcher every time</h3>
+      <p>The launcher enables synchronous database writes with <code>HACASH_DB_SYNC=1</code> and clears any inherited <code>HACASH_DATA_DIR</code> setting. Starting the executable directly skips these safeguards.</p>
+      <div class="start-options">
+        <article>
+          <h4><svg aria-hidden="true" class="icon"><use href="#i-windows"/></svg> Windows</h4>
+          <p>Open the extracted folder and double-click <code>START-NODE.bat</code>. Leave its window open.</p>
+        </article>
+        <article>
+          <h4><svg aria-hidden="true" class="icon"><use href="#i-linux"/></svg> Linux</h4>
+          <p>Open a terminal in the extracted folder and run</p>
+          <pre><code>bash START-NODE.sh</code></pre>
+        </article>
       </div>
+      <p>The node connects to peers over outbound TCP port 3337. No inbound port is required. The HTTP API has no access token. Keep it on <code>127.0.0.1</code>.</p>
 
-      <h3>3. Check that the node is catching up</h3>
-      <p>Keep the terminal open. On the same computer, open <code>http://127.0.0.1:8080/query/capabilities</code> in a browser. Check that <code>chain.mainnet</code> is true. Refresh after a short wait and watch <code>chain.height</code> increase toward the network height.</p>
-      <p>Wait for <code>sync.fresh</code> and <code>network.transaction_ready</code> to be true. Check that <code>peers.total</code> is positive. Zero inbound connections can be normal behind a router. Compare the latest height and block hash with an independent trusted node before connecting a Hub. Keep the HTTP API on loopback.</p>
+      <h3>3. Verify mainnet and sync progress</h3>
+      <p>On the same computer, open <code>http://127.0.0.1:8080/status</code> in a browser. Look for <code>chain_id</code> equal to <code>0</code> and <code>peers</code> above zero. Refresh to see <code>height</code> increase during sync.</p>
+      <details class="instructions">
+        <summary>Check the first mainnet block</summary>
+        <p>Once sync begins, open <code>http://127.0.0.1:8080/query/block/intro?height=1</code>. The <code>hash</code> field should match this value.</p>
+        <pre><code>001e231cb03f9938d54f04407797b8188f0375eb10f0bcb426dccae87dcadb56</code></pre>
+      </details>
+      <p>Before using funds, compare the latest height and block hash with an independent trusted source. To check a specific height, replace <code>1</code> in the block query with that height.</p>
+      <p>To stop the node, press <strong>Ctrl+C</strong> and wait for the process to exit before copying data or restarting. During initial sync this can take a minute. See the <a href="https://github.com/Moskyera/fullnodedev/blob/mainnet-v1.4.1-3/scripts/mainnet-node/README.txt">DB1 package guide</a>.</p>
     </section>
 
     <section id="help">
@@ -134,15 +142,19 @@ chmod u+x hacash
       </details>
       <details class="instructions">
         <summary>The panel cannot find a GPU</summary>
-        <p>Install your graphics vendor’s OpenCL driver. From the extracted directory, run <code>LIST-OPENCL.bat</code> on Windows or <code>./list_opencl</code> on Linux. Then choose <strong>Rescan</strong> in the panel. <a href="https://github.com/Moskyera/fullnodedev/blob/main/docs/MINING-LINUX.md">Linux driver guide</a></p>
+        <p>Install your graphics vendor’s OpenCL driver. From the extracted directory, run <code>LIST-OPENCL.bat</code> on Windows or <code>./list_opencl</code> on Linux. Then choose <strong>Rescan</strong> in the panel. <a href="https://github.com/Moskyera/fullnodedev/blob/v0.5.13/docs/MINING-LINUX.md">Linux driver guide</a></p>
       </details>
       <details class="instructions">
         <summary>The node cannot start or the port is busy</summary>
-        <p>Check whether HPAY or Miner Full already started a node. Use one node at a time for the simplest setup. To run two, use separate data folders and different HTTP ports under <code>[server]</code>. Keep the API on <code>127.0.0.1</code> and match your client’s port to it. For a P2P port conflict, change the <code>[node]</code> listener from 3337 to another free port or use outbound-only sync.</p>
+        <p>Stop other nodes normally and wait for them to exit before starting Miner Full. The panel may detect another running node even if it uses a different port. Keep 8080 free for Miner Full. For standalone use, you can change <code>listen_port</code> under <code>[server]</code> in <code>hacash-db1.ini</code> while stopped. Use the new port in the status and block queries. Keep each node’s data in a separate folder.</p>
+      </details>
+      <details class="instructions">
+        <summary>The node reports a storage mismatch</summary>
+        <p>Stop the node and preserve its entire data folder. Extract a clean package into a new folder and sync from scratch using the launcher. Never bypass verification or copy damaged data into the new installation.</p>
       </details>
       <details class="instructions">
         <summary>Setup checks pass but the miner has no work</summary>
-        <p>Those checks cover local settings. For solo, check sync progress and mining support on your node. For a pool, confirm its host and port with the operator and test the connection. Look in the panel logs for a rejected connection or a worker error.</p>
+        <p>For solo HAC, check <code>/status</code> for peers and progress. If mining is disabled or the reward address differs, verify the public address in <code>hacash-db1.ini</code>, save the panel settings and restart the bundled node through the panel. For a pool, confirm its host and port with the operator and check the worker logs.</p>
       </details>
     </section>
   </main>

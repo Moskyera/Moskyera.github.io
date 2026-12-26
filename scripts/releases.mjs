@@ -12,9 +12,10 @@ const inventory = JSON.parse(read('release-assets.json'));
 const wallet = 'hacash-wallet', mining = 'fullnodedev';
 const tags = {
   desktop: /^v\d+\.\d+\.\d+-desktop$/,
+  linux: /^v\d+\.\d+\.\d+-linux$/,
   mobile: /^v\d+\.\d+\.\d+-mobile$/,
   hub: /^v\d+\.\d+\.\d+-hub$/,
-  node: /^node-v\d+\.\d+\.\d+-hpay\.\d+$/,
+  node: /^mainnet-v\d+\.\d+\.\d+-\d+$/,
   miner: /^v\d+\.\d+\.\d+$/,
   pool: /^pool-v\d+\.\d+\.\d+$/,
   beta: /^v\d+\.\d+\.\d+-beta\.\d+$/,
@@ -24,9 +25,13 @@ const icon = name => `<svg aria-hidden="true" class="icon"><use href="#i-${name}
 
 function catalog(config) {
   const groups = {};
+  for (const key of ['windowsFull','hubDownloads']) {
+    if (config[key] !== undefined) assert.equal(typeof config[key], 'boolean', `Invalid ${key} flag`);
+  }
   assert.equal(typeof config.beta.published, 'boolean');
   assert.equal(typeof config.linuxBeta.published, 'boolean');
   for (const [channel, pattern] of Object.entries(tags)) {
+    if (channel === 'linux' && config.linux === undefined) continue;
     const tag = ['beta','linuxBeta'].includes(channel) ? config[channel].tag : config[channel];
     assert.match(tag, pattern, `Invalid ${channel} tag`);
     const version = tag.match(/v\d+\.\d+\.\d+/)[0];
@@ -34,15 +39,23 @@ function catalog(config) {
     const base = `https://github.com/Moskyera/${repo}/releases`;
     groups[channel] = { repo, tag, version, base, items: {} };
   }
+  // Older releases shipped both platforms under a single desktop tag.
+  groups.linux ??= {...groups.desktop, items: {}};
   const add = (channel, key, label, name, checksum = name+'.sha256') => {
     groups[channel].items[key] = {label, name, checksum};
   };
   const desk = `hacash-wallet-desktop-${groups.desktop.version}-x64`;
-  for (const [id,label,ext] of [
-    ['win-setup','Windows installer','-setup.exe'],['win-msi','MSI installer','.msi'],
-    ['win-portable','Portable EXE','-portable.exe'],['linux-appimage','AppImage','.AppImage'],
-    ['linux-deb','Debian / Ubuntu','.deb'],['linux-portable','Portable binary','-portable'],
-  ]) add('desktop',id,label,desk+ext,`SHA256SUMS-${groups.desktop.tag}.txt`);
+  const winSums = `SHA256SUMS-${groups.desktop.tag}.txt`;
+  add('desktop','win-setup',config.windowsFull ? 'Light installer' : 'Windows installer',desk+'-setup.exe',winSums);
+  if (config.windowsFull) add('desktop','win-full','Full installer',desk+'-full-setup.exe',winSums);
+  add('desktop','win-msi','MSI installer',desk+'.msi',winSums);
+  add('desktop','win-portable','Portable EXE',desk+'-portable.exe',winSums);
+  const linuxBuilds = [
+    ['appimage','AppImage','.AppImage'],['deb','Debian / Ubuntu','.deb'],['portable','Portable binary','-portable'],
+  ];
+  for (const [id,label,ext] of linuxBuilds) {
+    add('linux',`linux-${id}`,label,`hacash-wallet-desktop-${groups.linux.version}-x64${ext}`,`SHA256SUMS-${groups.linux.tag}.txt`);
+  }
   add('mobile','mobile','Android APK',`hacash-wallet-mobile-${groups.mobile.version}-arm64.apk`,`SHA256SUMS-${groups.mobile.tag}.txt`);
   for (const [platform,system,pack] of [['windows','Windows','windows-x64'],['linux','Linux','linux-x86_64']]) {
     const ext = platform === 'windows' ? 'zip' : 'tar.gz';
@@ -50,16 +63,18 @@ function catalog(config) {
       const key = platform === 'windows' ? mode : `${mode}-linux`;
       add('miner',key,`${system} · ${ext.toUpperCase()}`,`hacash-miner-${mode}-${pack}-${groups.miner.tag}.${ext}`);
     }
-    add('node','node-'+platform,`${system} · ${ext.toUpperCase()}`,`hpay-compatible-hacash-fullnode-${pack}-${groups.node.tag}.${ext}`);
+    add('node','node-'+platform,`${system} · ${ext.toUpperCase()}`,`hacash-fullnode-${pack}-${groups.node.tag}.${ext}`);
     const hub = `hpay-fast-pay-hub-${groups.hub.version}-${platform}-x64`;
-    add('hub','hub-'+platform,`${system} · ${ext.toUpperCase()}`,`${hub}.${ext}`,`SHA256SUMS-${hub}.txt`);
+    if (config.hubDownloads !== false) {
+      add('hub','hub-'+platform,`${system} · ${ext.toUpperCase()}`,`${hub}.${ext}`,`SHA256SUMS-${hub}.txt`);
+    }
   }
   add('pool','pool','Linux · TAR.GZ',`hbit-pool-linux-x86_64-${groups.pool.tag}.tar.gz`);
   for (const variant of ['Full','Light']) {
     add('beta',variant.toLowerCase()+'-beta',`${variant} installer`,`HPAY-${groups.beta.version.slice(1)}-Windows-x64-${variant}-setup.exe`,'SHA256SUMS.txt');
   }
   if (!config.beta.published) delete groups.beta;
-  for (const [id,label,ext] of [['appimage','AppImage','.AppImage'],['deb','Debian / Ubuntu','.deb'],['portable','Portable binary','-portable']]) {
+  for (const [id,label,ext] of linuxBuilds) {
     add('linuxBeta',`linux-beta-${id}`,label,`hacash-wallet-desktop-${groups.linuxBeta.version}-x64${ext}`,'SHA256SUMS.txt');
   }
   if (!config.linuxBeta.published) delete groups.linuxBeta;
@@ -76,8 +91,24 @@ function complete(group, data) {
   return Object.fromEntries([...expected].map(name => [name,data[name]]));
 }
 
-async function fetchAssets(channel, group) {
-  const res = await fetch(`https://api.github.com/repos/Moskyera/${group.repo}/releases/tags/${group.tag}`,
+// Fetch a shared desktop/Linux tag once, including all its files even when
+// the operator refreshes just one platform. Notes-only channels need no assets.
+function refreshPlan(groups, channels = Object.keys(groups)) {
+  const requested = new Set(channels.map(key => {
+    assert.ok(Object.hasOwn(groups,key),`Unknown or disabled channel ${key}`);
+    return groups[key].tag;
+  }));
+  const releases = new Map();
+  for (const [key,group] of Object.entries(groups)) {
+    if (!requested.has(group.tag) || !Object.keys(group.items).length) continue;
+    if (!releases.has(group.tag)) releases.set(group.tag, [key,{...group,items:{}}]);
+    Object.assign(releases.get(group.tag)[1].items,group.items);
+  }
+  return [...releases.values()];
+}
+
+async function fetchAssets(channel, group, request = fetch) {
+  const res = await request(`https://api.github.com/repos/Moskyera/${group.repo}/releases/tags/${group.tag}`,
     {redirect:'error', signal: AbortSignal.timeout(20000),headers:{Accept:'application/vnd.github+json'}});
   assert.ok(res.ok, `GitHub ${res.status} for ${group.tag}`);
   const release = await res.json();
@@ -96,10 +127,11 @@ async function fetchAssets(channel, group) {
     if (!manifests.has(checksum)) {
       const [size,expected] = verified[checksum];
       assert.ok(size <= 1024 * 1024, 'Unexpected checksum file size');
-      const response = await fetch(`${group.base}/download/${group.tag}/${checksum}`,
+      const response = await request(`${group.base}/download/${group.tag}/${checksum}`,
         {signal: AbortSignal.timeout(20000)});
       assert.ok(response.ok, `Cannot read ${checksum}`);
       const content = Buffer.from(await response.arrayBuffer());
+      assert.equal(content.length,size,checksum);
       assert.equal(createHash('sha256').update(content).digest('hex'),expected,checksum);
       manifests.set(checksum,content.toString('utf8').trim().split(/\r?\n/));
     }
@@ -113,7 +145,7 @@ async function fetchAssets(channel, group) {
 
 function render(config, source) {
   const groups = catalog(config);
-  const fragments = {};
+  const fragments = {'win-full':'','hub-windows':'','hub-linux':''};
   for (const [key,group] of Object.entries(groups)) {
     const {tag, base, items} = group;
     const assets = complete(group, source[tag]);
@@ -145,12 +177,11 @@ cd hbit-pool-linux-x86_64</code></pre>`;
       }
     }
   }
-  fragments.beta = `<div class="beta-intro">
-        <h3>Windows beta ${groups.beta ? fragments['beta-version'] : `<span class="version">${config.beta.tag}</span>`}</h3>
+  fragments.beta = groups.beta ? `<div class="beta" id="beta"><div class="beta-intro">
+        <h3>Windows beta ${fragments['beta-version']}</h3>
         <p>HUSD #1027 on Hacash mainnet, transfer history and optional private alerts. Full includes a 1.4.1 node (DB1). Light uses an existing node.</p>
         <p class="caution">Unsigned installers for manual testing only. No automatic updates to the beta. These builds share the stable profile. Use a separate Windows account and a wallet without funds.</p>
-      </div>` + (groups.beta ? `<div class="downloads">${fragments['full-beta']}${fragments['light-beta']}</div>` :
-        '<span class="unpublished">Awaiting publication</span>');
+      </div><div class="downloads">${fragments['full-beta']}${fragments['light-beta']}</div></div>` : '';
   fragments.linuxBeta = groups.linuxBeta ? `<div class="beta" id="linux-beta">
       <div class="beta-intro"><h3>Linux Light beta ${fragments['linuxBeta-version']}</h3>
       <p>HUSD on Hacash mainnet for x64 systems using an existing node.</p><p class="caution">Manual testing only. Back up your wallet offline and use a separate user account without funds.</p></div>
@@ -168,9 +199,7 @@ function inject(html, fragments) {
 async function main(args) {
   const groups = catalog(pins);
   if (args[0] === '--refresh') {
-    for (const key of args.length > 1 ? args.slice(1) : Object.keys(groups)) {
-      assert.ok(Object.hasOwn(groups,key),`Unknown or disabled channel ${key}`);
-      const group = groups[key];
+    for (const [key,group] of refreshPlan(groups,args.length > 1 ? args.slice(1) : undefined)) {
       inventory[group.tag] = await fetchAssets(key,group);
     }
   } else assert.ok(!args.length || args[0]==='--check', 'Use --refresh [channel] or --check');
@@ -189,11 +218,11 @@ async function main(args) {
     else writeFileSync(file(path),html);
   }
   if (args[0] === '--refresh') {
-    const active = Object.values(groups).map(({tag}) => [tag,inventory[tag]]);
+    const active = refreshPlan(groups).map(([, {tag}]) => [tag,inventory[tag]]);
     writeFileSync(file('release-assets.json'),JSON.stringify(Object.fromEntries(active),null,2)+'\n');
   }
   console.info(`Checked ${Object.keys(groups).join(', ')} in both pages.`);
 }
 
-export {catalog, complete, render, inject};
+export {catalog, complete, render, inject, refreshPlan, fetchAssets};
 if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main(process.argv.slice(2));
