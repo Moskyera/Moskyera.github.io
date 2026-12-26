@@ -1,8 +1,8 @@
 {
   "desktop": "v1.0.3-desktop",
-  "mobile": "v1.0.3-mobile",
+  "mobile": "v1.1.2-mobile",
   "hub": "v1.1.0-hub",
-  "node": "node-v1.0.10-hpay.3",
+  "node": "node-v1.0.10-hpay.4",
   "miner": "v0.5.10",
   "pool": "pool-v0.2.4",
   "beta": {

@@ -102,6 +102,10 @@
 
       <h3>2. Create the configuration and run</h3>
       <p>Open your terminal in the folder containing <code>hacash.config.ini.example</code>. Copy the example once. On later starts, run only the final command.</p>
+      <details class="instructions">
+        <summary>Sync without accepting incoming peers</summary>
+        <p>In HPAY.4 or newer, edit <code>hacash.config.ini</code> after copying it and before launching the node. Under <code>[node]</code>, add <code>not_accept_nodes = true</code>. Leave the boot addresses and <code>not_find_nodes = false</code> in place. The node can then sync through outbound connections without opening the incoming P2P port.</p>
+      </details>
       <div class="node-commands">
         <h4><svg aria-hidden="true" class="icon"><use href="#i-windows"/></svg> Windows PowerShell</h4>
         <p>Open <code>hpay-compatible-hacash-fullnode-windows-x64</code> in File Explorer. Type <code>powershell</code> in its address bar and press Enter.</p>
@@ -133,7 +137,7 @@ chmod u+x hacash
       </details>
       <details class="instructions">
         <summary>The node cannot start or the port is busy</summary>
-        <p>Check whether HPAY or Miner Full already started a node. Use one node at a time for the simplest setup. To run two, assign distinct <code>[server]</code> API and <code>[node]</code> peer ports, normally 8080 and 3337. Keep the API bound to <code>127.0.0.1</code> and match your client’s port to it.</p>
+        <p>Check whether HPAY or Miner Full already started a node. Use one node at a time for the simplest setup. To run two, use separate data folders and different HTTP ports under <code>[server]</code>. Keep the API on <code>127.0.0.1</code> and match your client’s port to it. For a P2P port conflict, change the <code>[node]</code> listener from 3337 to another free port or use outbound-only sync.</p>
       </details>
       <details class="instructions">
         <summary>Setup checks pass but the miner has no work</summary>

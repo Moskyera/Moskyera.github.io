@@ -29,14 +29,14 @@
       "ed4abf744b3b834d6c3d9a6afc88dd4c0de32c091d4ca8f7360a027b8b5a272b"
     ]
   },
-  "v1.0.3-mobile": {
-    "hacash-wallet-mobile-v1.0.3-arm64.apk": [
-      37644888,
-      "d4560a0180663264ff88f29aff263dad6f208773c4d38bfa980cbace12f65fbf"
+  "v1.1.2-mobile": {
+    "hacash-wallet-mobile-v1.1.2-arm64.apk": [
+      40865033,
+      "acbb3d416bc58f173ae4ac77a6c2760d1d4315bf22ad8c82fe9d45ba5f08fb1f"
     ],
-    "SHA256SUMS-v1.0.3-mobile.txt": [
+    "SHA256SUMS-v1.1.2-mobile.txt": [
       104,
-      "b0d1e37fd42e9a22d28b1a978de4b4f4c26127366b3fae7a3fcf54380672107c"
+      "c00115d38ae64731b3ba5ada806539735ee41a05b7f3d7217109fe6becb0ef81"
     ]
   },
   "v1.1.0-hub": {
@@ -57,22 +57,22 @@
       "da6cd7bc4a99ae49554db3b3a27c135aff45bca43f3a2a57200fc527b8c9de71"
     ]
   },
-  "node-v1.0.10-hpay.3": {
-    "hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.3.zip": [
-      4454084,
-      "af361554c843078d182fece662662fd701bf1f53d50e51fb75e3eba70e84e94a"
+  "node-v1.0.10-hpay.4": {
+    "hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.4.zip": [
+      4455900,
+      "fdee8b0bfa51becede21fb1525cd6d4aa551d17575d6b8b6720348848308506d"
     ],
-    "hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.3.zip.sha256": [
+    "hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.4.zip.sha256": [
       135,
-      "50b7bfa79a91e9d6020ee1b1f3a83fbe5ec6ebcabd938ca5a00108782e10d341"
+      "5a3ed8d52577ee25660ae61b03105c590e5ade5aa87cde8463cc2fbd92019f4e"
     ],
-    "hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.3.tar.gz": [
-      4273193,
-      "8537453d9bb1f62cff60b1a4e3faba77b4afad2861bd876698a2357841fc599d"
+    "hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.4.tar.gz": [
+      4273584,
+      "5250270fedd332a11f58603d966504db3fbcec0a099b443fe429ee2d2bfc89d4"
     ],
-    "hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.3.tar.gz.sha256": [
+    "hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.4.tar.gz.sha256": [
       138,
-      "2ab2ec3393079e131c67c7d7c4c2bad2f91bfe3ef755874454c8f180e46701bf"
+      "753438569a9f3acdb5eccc55b8beedfb9d1d4e4c9645d7b7abfd82f9f97883b5"
     ]
   },
   "v0.5.10": {

@@ -39,7 +39,7 @@
         <div class="intro">
           <p class="eyebrow"><span></span>Hacash software by Mosky</p>
           <h1 id="wallet-title">HPAY <em>Wallet</em></h1>
-          <p class="lead">Manage HAC, HACD and BTC on Hacash mainnet. Try HUSD in the <a href="#beta">HPAY 1.1 preview</a>.</p>
+          <p class="lead">Manage HAC, HACD and BTC on Hacash mainnet. HUSD is available on <a href="#android">Android</a> and in the <a href="#beta">desktop preview</a>.</p>
           <!-- release:featured --><a class="primary" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64-setup.exe"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg>Download for Windows</a>
         <p class="meta">Stable v1.0.3 · Windows x64 · 13.2 MB</p><!-- /release -->
           <div class="alternatives"><a href="#android"><svg aria-hidden="true" class="icon"><use href="#i-android"/></svg> Android</a><a href="#linux"><svg aria-hidden="true" class="icon"><use href="#i-linux"/></svg> Linux</a><a href="#windows">More options <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a></div>
@@ -87,16 +87,16 @@
         </article>
         <article class="platform" id="android">
           <h3><svg aria-hidden="true" class="icon"><use href="#i-android"/></svg>Android</h3>
-          <div class="platform-meta"><!-- release:mobile-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.0.3-mobile" aria-label="Release notes for v1.0.3-mobile">v1.0.3-mobile<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release --><span>ARM64</span></div>
+          <div class="platform-meta"><!-- release:mobile-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.1.2-mobile" aria-label="Release notes for v1.1.2-mobile">v1.1.2-mobile<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release --><span>ARM64</span></div>
           <div class="downloads"><!-- release:mobile --><div class="build">
-          <a id="btn-mobile" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-mobile/hacash-wallet-mobile-v1.0.3-arm64.apk" title="hacash-wallet-mobile-v1.0.3-arm64.apk" aria-label="Download hacash-wallet-mobile-v1.0.3-arm64.apk, 37.6 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Android APK</span><small>37.6 MB</small></a>
+          <a id="btn-mobile" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-mobile/hacash-wallet-mobile-v1.1.2-arm64.apk" title="hacash-wallet-mobile-v1.1.2-arm64.apk" aria-label="Download hacash-wallet-mobile-v1.1.2-arm64.apk, 40.9 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Android APK</span><small>40.9 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hacash-wallet-mobile-v1.0.3-arm64.apk</span></summary>
-            <p>hacash-wallet-mobile-v1.0.3-arm64.apk</p><code>d4560a0180663264ff88f29aff263dad6f208773c4d38bfa980cbace12f65fbf</code>
-            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-mobile/SHA256SUMS-v1.0.3-mobile.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hacash-wallet-mobile-v1.1.2-arm64.apk</span></summary>
+            <p>hacash-wallet-mobile-v1.1.2-arm64.apk</p><code>acbb3d416bc58f173ae4ac77a6c2760d1d4315bf22ad8c82fe9d45ba5f08fb1f</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.2-mobile/SHA256SUMS-v1.1.2-mobile.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release --></div>
-          <p>Install the APK on an ARM64 device. Verify the file before opening it.</p>
+          <p>Signed APK for ARM64, Android 9 and newer. Verify the file and back up your wallet before upgrading. HUSD uses asset #1027 on Hacash. Fees are paid in HAC.</p>
         </article>
         <article class="platform" id="linux">
           <h3><svg aria-hidden="true" class="icon"><use href="#i-linux"/></svg>Linux</h3>
@@ -172,7 +172,7 @@
           </details>
         </div></div></div><!-- /release -->
         <details class="note"><summary>Experimental wallet features</summary>
-          <p>The desktop AI Agent Wallet pilot can spend real HAC. Each payment needs your passphrase and approval in the wallet window. A channel can hold up to 10 HAC, and closing it requires the Hub to co-sign. Quantum Lab is experimental. Keep it off mainnet.</p>
+          <p>The AI Agent Wallet pilot in supported builds can spend real HAC. Each payment needs your passphrase and approval in the wallet window. A channel can hold up to 10 HAC, and closing it requires the Hub to co-sign. Quantum Lab is experimental. Keep it off mainnet.</p>
         </details>
       </section>
 
@@ -180,25 +180,25 @@
     <section class="product" id="node">
       <div>
         <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-node"/></svg><h2>Hacash Full Node</h2></div>
-        <!-- release:node-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/node-v1.0.10-hpay.3" aria-label="Release notes for node-v1.0.10-hpay.3">node-v1.0.10-hpay.3<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
+        <!-- release:node-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/node-v1.0.10-hpay.4" aria-label="Release notes for node-v1.0.10-hpay.4">node-v1.0.10-hpay.4<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
         <p>Standalone HPAY-compatible node for x64 systems. Version 1.0.10 uses DB8. Mining is disabled in the example configuration.</p>
         <p>Local API <code>127.0.0.1:8080</code></p>
         <a class="guide" href="start.html#node">Start your node on Windows or Linux <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="downloads"><!-- release:node-windows --><div class="build">
-          <a id="btn-node-windows" href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.3/hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.3.zip" title="hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.3.zip" aria-label="Download hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.3.zip, 4.5 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>4.5 MB</small></a>
+          <a id="btn-node-windows" href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.4/hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.4.zip" title="hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.4.zip" aria-label="Download hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.4.zip, 4.5 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>4.5 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.3.zip</span></summary>
-            <p>hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.3.zip</p><code>af361554c843078d182fece662662fd701bf1f53d50e51fb75e3eba70e84e94a</code>
-            <a href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.3/hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.3.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.4.zip</span></summary>
+            <p>hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.4.zip</p><code>fdee8b0bfa51becede21fb1525cd6d4aa551d17575d6b8b6720348848308506d</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.4/hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.4.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release -->
         <!-- release:node-linux --><div class="build">
-          <a id="btn-node-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.3/hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.3.tar.gz" title="hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.3.tar.gz" aria-label="Download hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.3.tar.gz, 4.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>4.3 MB</small></a>
+          <a id="btn-node-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.4/hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.4.tar.gz" title="hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.4.tar.gz" aria-label="Download hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.4.tar.gz, 4.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>4.3 MB</small></a>
           <details class="hash">
-            <summary>SHA-256<span class="sr"> for hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.3.tar.gz</span></summary>
-            <p>hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.3.tar.gz</p><code>8537453d9bb1f62cff60b1a4e3faba77b4afad2861bd876698a2357841fc599d</code>
-            <a href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.3/hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.3.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+            <summary>SHA-256<span class="sr"> for hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.4.tar.gz</span></summary>
+            <p>hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.4.tar.gz</p><code>5250270fedd332a11f58603d966504db3fbcec0a099b443fe429ee2d2bfc89d4</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.4/hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.4.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </details>
         </div><!-- /release --></div>
     </section>
