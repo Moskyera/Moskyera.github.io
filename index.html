@@ -181,7 +181,8 @@
       <div>
         <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-node"/></svg><h2>Hacash Full Node</h2></div>
         <!-- release:node-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/node-v1.0.10-hpay.4" aria-label="Release notes for node-v1.0.10-hpay.4">node-v1.0.10-hpay.4<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
-        <p>Standalone HPAY-compatible node for x64 systems. Version 1.0.10 uses DB8. Mining is disabled in the example configuration.</p>
+        <p>Legacy HPAY operator node for x64 systems. Version 1.0.10 uses DB8. Mining is disabled in the example configuration.</p>
+        <p class="caution"><strong>Sync warning.</strong> The DB8 node did not connect to the current bootstrap peers in a fresh mainnet test. Keep it separate from DB1. Do not rely on an unsynchronized node for payments, mining or settlement.</p>
         <p>Local API <code>127.0.0.1:8080</code></p>
         <a class="guide" href="start.html#node">Start your node on Windows or Linux <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
       </div>
@@ -207,7 +208,7 @@
         <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-hub"/></svg><h2>Fast Pay Hub</h2></div>
         <!-- release:hub-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.1.0-hub" aria-label="Release notes for v1.1.0-hub">v1.1.0-hub<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
         <p>Run a Fast Pay service alongside a synchronized Hacash node. Keep the Hub on <code>127.0.0.1:8790</code> behind an HTTPS reverse proxy.</p>
-        <p>Technical preview. Start a synchronized HPAY-compatible node first. The Hub checks mainnet readiness before setup. Hub confirmations cover layer 2 only.</p>
+        <p>Technical preview. Requires a synchronized HPAY-compatible DB8 node. The Hub checks mainnet readiness before setup. Keep it offline if the DB8 node cannot sync. Hub confirmations cover layer 2 only.</p>
         <div class="guide-links"><a href="https://github.com/Moskyera/hacash-wallet/blob/v1.1.0-hub/scripts/hpay-fast-pay-hub/README-WINDOWS.md">Windows guide <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><a href="https://github.com/Moskyera/hacash-wallet/blob/v1.1.0-hub/scripts/hpay-fast-pay-hub/README.md">Linux guide <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></div>
       </div>
       <div class="downloads"><!-- release:hub-windows --><div class="build">
@@ -233,7 +234,7 @@
       <div>
         <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-miner"/></svg><h2>HAC Miner Panel</h2></div>
         <!-- release:miner-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/v0.5.10" aria-label="Release notes for v0.5.10">v0.5.10<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
-        <p>Choose Full to mine solo on a new machine. It includes a node, workers and the panel. Choose Miner only to join a payout pool or connect to a running mining node.</p>
+        <p>Miner only connects to a compatible pool or an existing mining node. Full includes a legacy DB8 node. Verify the node is synchronized before using it. The bundled DB8 node failed to connect to the current mainnet bootstrap peers in our test.</p>
         <p>Both packages support Windows and Linux x64. Extract the entire archive before starting setup.</p>
         <a class="guide" href="start.html#miner">Set up your miner on Windows or Linux <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
       </div>
@@ -276,7 +277,7 @@
       <div>
         <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-pool"/></svg><h2>HBIT Pool</h2></div>
         <!-- release:pool-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/pool-v0.2.4" aria-label="Release notes for pool-v0.2.4">pool-v0.2.4<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
-        <p>Run a Hacash mining pool on a Linux x86_64 server. The archive includes the node, pool server, payout tool and systemd units.</p>
+        <p>Linux x86_64 pool server, payout tool and systemd units. The bundled DB8 node has a known bootstrap issue. Do not accept work or start settlement without a verified, synchronized node.</p>
         <a class="guide" href="pool.html">Installation &amp; operator guide <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="downloads"><!-- release:pool --><div class="build">
