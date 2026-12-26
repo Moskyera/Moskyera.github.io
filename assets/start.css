@@ -1,0 +1,78 @@
+.first-run { max-width: 860px }
+.first-run .route-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.route-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 8px 14px;
+  background: #171611;
+  border: 1px solid #554227;
+  color: #ffd28b;
+  font-size: .94rem;
+  font-weight: 600;
+}
+.first-run .guide {
+  margin: 0;
+  color: #221603;
+  background: var(--gold);
+  border-radius: 10px;
+  padding: 12px 17px;
+  font-weight: 650;
+}
+.first-run .guide .icon { margin-left: 8px }
+.first-run h3 {
+  margin-top: 38px;
+  line-height: 1.28;
+  font-size: clamp(1.15rem, 3vw, 1.35rem);
+}
+.start-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+.start-options article, .node-commands, .instructions {
+  padding: 22px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.start-options p, .node-commands p { font-size: .96rem }
+.start-options p:last-child, .node-commands pre:last-child, .instructions p:last-child { margin-bottom: 0 }
+.first-run h4 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.05rem }
+.first-run h4 .icon { color: var(--gold) }
+.first-run .choices {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) 3fr;
+  margin-block: 20px;
+}
+.choices :is(dt,dd) { border-top: 1px solid var(--line); margin: 0; padding-block: 16px }
+.choices dt { padding-right: 20px; font-weight: 600; color: var(--gold) }
+.choices dd { color: var(--dim) }
+.instructions { margin-block: 14px; padding-block: 0 }
+.instructions[open] { padding-bottom: 18px }
+.instructions summary { padding-block: 16px; font-weight: 600; color: var(--ink) }
+.instructions summary::marker { color: var(--gold) }
+.instructions p:first-of-type { margin-top: 0 }
+.first-run p,.first-run dd { color: #c3c0bd }
+.first-run pre { overflow-wrap: anywhere; font-size: .95rem }
+.first-run pre code { color: #ffda96 }
+.first-run :is(article,dd,pre) { min-width: 0 }
+.first-run #node,.first-run #help { margin-top: 64px }
+.first-run #help h2 { margin-bottom: 24px }
+@media (max-width: 660px) {
+  .start-options,.first-run .choices { grid-template-columns: minmax(0, 1fr) }
+  .first-run .choices dt { padding-bottom: 6px }
+  .first-run .choices dd { border: 0; padding-top: 0 }
+  .start-options article,.node-commands,.instructions { padding-inline: 16px }
+  .first-run pre { padding: 12px }
+  .first-run .route-links { gap: 8px }
+  .route-links a { font-size: .87rem; padding-inline: 10px }
+}

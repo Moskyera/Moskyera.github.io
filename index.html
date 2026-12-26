@@ -1,272 +1,309 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Mosky · Hacash Miner &amp; Wallet Downloads</title>
-  <meta name="description" content="Download HPAY Wallet, Fast Pay Hub, Hacash Full Node and HAC Miner for Android, Windows and Linux." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛏</text></svg>" />
-  <style>
-    :root {
-      --bg: #0a0e14;
-      --card: #1a2230;
-      --border: #2e3d52;
-      --text: #e8eef5;
-      --muted: #8a95a8;
-      --accent: #60a5dc;
-      --green: #3ad291;
-      --gold: #e8a838;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Segoe UI", system-ui, sans-serif;
-      background: radial-gradient(ellipse at top, #142030 0%, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-    }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
-    .logo { width: 72px; height: 72px; border-radius: 14px; margin-bottom: 16px; }
-    .logo-wallet { background: #000; padding: 8px; object-fit: contain; }
-    h1 { font-size: 2rem; font-weight: 700; margin-bottom: 6px; }
-    .by { color: var(--gold); font-size: 1rem; margin-bottom: 28px; }
-    .intro { color: var(--muted); font-size: 1.05rem; margin-bottom: 20px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 16px;
-    }
-    .card h2 { font-size: 1.15rem; margin-bottom: 8px; }
-    .card h3 { font-size: 1rem; color: var(--muted); margin: 18px 0 10px; font-weight: 600; }
-    .card h3:first-of-type { margin-top: 0; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
-    .card p:last-child { margin-bottom: 0; }
-    .btn {
-      display: inline-block;
-      width: 100%;
-      text-align: center;
-      padding: 16px 20px;
-      border-radius: 12px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
-      margin-bottom: 10px;
-    }
-    .btn:last-of-type { margin-bottom: 0; }
-    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
-    .btn-primary { background: var(--green); color: #061410; }
-    .btn-secondary { background: #243044; color: var(--text); border: 1px solid var(--border); }
-    .btn-linux { background: #1e3a5f; color: var(--text); border: 1px solid var(--accent); }
-    .btn-wallet { background: #3d2e10; color: var(--gold); border: 1px solid var(--gold); }
-    .btn-wallet-primary { background: var(--gold); color: #1a1200; }
-    .steps { margin-top: 32px; }
-    .steps h3 { font-size: 1rem; color: var(--accent); margin-bottom: 12px; }
-    .steps ol, .steps ul { padding-left: 20px; color: var(--muted); }
-    .steps li { margin-bottom: 8px; }
-    .steps code, .card code, .linux-pre {
-      background: #121820;
-      padding: 2px 8px;
-      border-radius: 6px;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-family: Consolas, "Courier New", monospace;
-    }
-    .linux-pre {
-      display: block;
-      padding: 14px 16px;
-      margin-top: 12px;
-      white-space: pre-wrap;
-      line-height: 1.45;
-      border: 1px solid var(--border);
-    }
-    .loading { color: var(--muted); font-size: 0.9rem; }
-    .err { color: #f86c6c; font-size: 0.9rem; margin-top: 8px; }
-    footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 0.85rem; }
-    footer a { color: var(--accent); }
-    .badge { display: inline-block; background: #243044; color: var(--muted); font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; margin-right: 6px; }
-    .badge-linux { color: var(--accent); border: 1px solid #2e4a6a; }
-    .badge-wallet { color: var(--gold); border: 1px solid #5a4520; }
-    .version { color: var(--accent); font-size: 0.9rem; margin-bottom: 10px; }
-    .highlight { color: var(--text); font-size: 0.92rem; margin-bottom: 24px; }
-    .section-title { font-size: 1.25rem; color: var(--accent); margin: 28px 0 14px; }
-    .section-title-wallet { color: var(--gold); }
-    .divider { border: none; border-top: 1px solid var(--border); margin: 40px 0 8px; }
-    .btn-row .btn { margin-bottom: 10px; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0d">
+  <title>HPAY Wallet &amp; Hacash Downloads · Mosky</title>
+  <meta name="description" content="Download HPAY Wallet, Hacash Full Node, Fast Pay Hub, HAC Miner and HBIT pool. Find release notes and SHA-256 checksums for every package.">
+  <link rel="icon" href="assets/hpay-mark.png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/downloads.js"></script>
 </head>
-<body>
-  <div class="wrap">
-    <img class="logo" src="https://raw.githubusercontent.com/Moskyera/fullnodedev/main/miner-panel/assets/hhh.png" alt="HAC Miner" onerror="this.style.display='none'" />
-    <h1>HAC Miner Panel</h1>
-    <p class="by">By Mosky</p>
-    <p id="miner-version" class="version">Latest release: loading...</p>
-    <p class="intro">
-      Download the Windows miner in one click, or build from source on Linux. No GitHub account needed for Windows ZIPs.
-    </p>
-    <p class="highlight">RX 9070 XT (RDNA4): select <strong>RX 9070 XT</strong> in miner-panel, then Save, then Start. HAC + HACD supported.</p>
-
-    <p class="section-title">Windows</p>
-
-    <div class="card">
-      <span class="badge">Recommended</span>
-      <h2>Full package</h2>
-      <p>Fresh PC: includes fullnode, miners, and the setup app. Solo mining needs the node to download the chain first, which takes minutes to hours; the panel waits for it and shows the progress.</p>
-      <a id="btn-full" class="btn btn-primary loading" href="#">Loading...</a>
-      <p id="err-full" class="err" hidden></p>
+<body id="top">
+  <a href="#main" class="skip">Skip to downloads</a>
+  <svg class="defs" aria-hidden="true" width="0" height="0"><defs>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5zM8 11l3 3 5-5"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M2 4l8-1v8H2V4Zm11-1 9-1v9h-9V3ZM2 13h8v8l-8-1v-7Zm11 0h9v9l-9-1v-8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><path d="M4 17h16V11a8 8 0 0 0-16 0zM6 5 4 2m14 3 2-3M8 10v1m8-1v1M4 14h16m-12 3v4m8-4v4"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 5 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="i-node" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="i-hub" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="i-miner" viewBox="0 0 24 24"><path d="m3 20 12-12 2 2L5 22zM8 4c6 0 12 6 12 12L8 4Zm6 2 2-3 5 5-3 2"/></symbol>
+    <symbol id="i-pool" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  </defs></svg>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="#top"><img alt="" src="assets/hpay-mark.png" width="42" height="42">HPAY <span>Downloads</span></a>
+      <nav aria-label="Products"><a href="#wallet">Wallet</a><a href="#node">Full Node</a><a href="#hub">Fast Pay Hub</a><a href="#miner">Miner</a><a href="#pool">HBIT Pool</a></nav>
+      <a class="verify" href="#verify"><svg aria-hidden="true" class="icon"><use href="#i-shield"/></svg> Verify</a>
     </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="wallet" aria-labelledby="wallet-title">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <p class="eyebrow"><span></span>Hacash software by Mosky</p>
+          <h1 id="wallet-title">HPAY <em>Wallet</em></h1>
+          <p class="lead">Manage HAC, HACD and BTC on Hacash in a self-custody wallet for desktop and Android.</p>
+          <!-- release:featured --><a class="primary" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64-setup.exe"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg>Download for Windows</a>
+        <p class="meta">Stable v1.0.3 · Windows x64 · 13.2 MB</p><!-- /release -->
+          <div class="alternatives"><a href="#android"><svg aria-hidden="true" class="icon"><use href="#i-android"/></svg> Android</a><a href="#linux"><svg aria-hidden="true" class="icon"><use href="#i-linux"/></svg> Linux</a><a href="#windows">More options <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a></div>
+        </div>
+        <figure>
+          <a class="screen" href="assets/wallet-clear.png" aria-label="Enlarge the wallet beta preview with demo data">
+            <img src="assets/wallet-clear.png" alt="HPAY beta dashboard with example balances, HUSD, a local node and recent activity" fetchpriority="high" width="1980" height="1437">
+          </a>
+          <figcaption><a href="#beta">Windows beta preview <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><span>Demo data</span></figcaption>
+        </figure>
+      </div>
+    </section>
 
-    <div class="card">
-      <h2>Miner only</h2>
-      <p>You already run <code>hacash.exe</code>: workers and panel only (smaller download).</p>
-      <a id="btn-only" class="btn btn-secondary loading" href="#">Loading...</a>
-      <p id="err-only" class="err" hidden></p>
-    </div>
+    <div class="wrap">
+      <section id="downloads" aria-labelledby="downloads-title">
+        <div class="heading"><h2 id="downloads-title">Wallet downloads</h2><a href="#verify"><svg aria-hidden="true" class="icon"><use href="#i-shield"/></svg> Check a file</a></div>
+        <div class="platforms">
+        <article class="platform" id="windows">
+          <h3><svg aria-hidden="true" class="icon"><use href="#i-windows"/></svg>Windows</h3>
+          <div class="platform-meta"><!-- release:desktop-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.0.3-desktop" aria-label="Release notes for v1.0.3-desktop">v1.0.3-desktop<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release --><span>x64</span></div>
+          <div class="downloads"><!-- release:win-setup --><div class="build">
+          <a id="btn-win-setup" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64-setup.exe" title="hacash-wallet-desktop-v1.0.3-x64-setup.exe" aria-label="Download hacash-wallet-desktop-v1.0.3-x64-setup.exe, 13.2 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows installer</span><small>13.2 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.0.3-x64-setup.exe</span></summary>
+            <p>hacash-wallet-desktop-v1.0.3-x64-setup.exe</p><code>1cf9db8d91753b02217709f9b13eec315b91177c6b69df99efdaf9e18c29ea74</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/SHA256SUMS-v1.0.3-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release -->
+          <!-- release:win-msi --><div class="build">
+          <a id="btn-win-msi" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64.msi" title="hacash-wallet-desktop-v1.0.3-x64.msi" aria-label="Download hacash-wallet-desktop-v1.0.3-x64.msi, 18.5 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>MSI installer</span><small>18.5 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.0.3-x64.msi</span></summary>
+            <p>hacash-wallet-desktop-v1.0.3-x64.msi</p><code>50984fe66f744c24594d050fbc9b00950fecd72bc89841bd56ea06c146e267e5</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/SHA256SUMS-v1.0.3-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release -->
+          <!-- release:win-portable --><div class="build">
+          <a id="btn-win-portable" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64-portable.exe" title="hacash-wallet-desktop-v1.0.3-x64-portable.exe" aria-label="Download hacash-wallet-desktop-v1.0.3-x64-portable.exe, 48.6 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Portable EXE</span><small>48.6 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.0.3-x64-portable.exe</span></summary>
+            <p>hacash-wallet-desktop-v1.0.3-x64-portable.exe</p><code>3c69d5812674d25f973a896d26ab1e2e2ea88115e9f4bf01d2f87656948a7178</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/SHA256SUMS-v1.0.3-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release --></div>
+        </article>
+        <article class="platform" id="android">
+          <h3><svg aria-hidden="true" class="icon"><use href="#i-android"/></svg>Android</h3>
+          <div class="platform-meta"><!-- release:mobile-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.0.3-mobile" aria-label="Release notes for v1.0.3-mobile">v1.0.3-mobile<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release --><span>ARM64</span></div>
+          <div class="downloads"><!-- release:mobile --><div class="build">
+          <a id="btn-mobile" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-mobile/hacash-wallet-mobile-v1.0.3-arm64.apk" title="hacash-wallet-mobile-v1.0.3-arm64.apk" aria-label="Download hacash-wallet-mobile-v1.0.3-arm64.apk, 37.6 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Android APK</span><small>37.6 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-wallet-mobile-v1.0.3-arm64.apk</span></summary>
+            <p>hacash-wallet-mobile-v1.0.3-arm64.apk</p><code>d4560a0180663264ff88f29aff263dad6f208773c4d38bfa980cbace12f65fbf</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-mobile/SHA256SUMS-v1.0.3-mobile.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release --></div>
+          <p>Install the APK on an ARM64 device. Verify the file before opening it.</p>
+        </article>
+        <article class="platform" id="linux">
+          <h3><svg aria-hidden="true" class="icon"><use href="#i-linux"/></svg>Linux</h3>
+          <div class="platform-meta"><!-- release:desktop-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.0.3-desktop" aria-label="Release notes for v1.0.3-desktop">v1.0.3-desktop<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release --><span>x64</span></div>
+          <div class="downloads"><!-- release:linux-appimage --><div class="build">
+          <a id="btn-linux-appimage" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64.AppImage" title="hacash-wallet-desktop-v1.0.3-x64.AppImage" aria-label="Download hacash-wallet-desktop-v1.0.3-x64.AppImage, 95.7 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>AppImage</span><small>95.7 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.0.3-x64.AppImage</span></summary>
+            <p>hacash-wallet-desktop-v1.0.3-x64.AppImage</p><code>4c84146362703c390d1b8d3f8d0fa8f1e723a8eca24f15d74923eb8ca7ae5859</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/SHA256SUMS-v1.0.3-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release -->
+          <!-- release:linux-deb --><div class="build">
+          <a id="btn-linux-deb" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64.deb" title="hacash-wallet-desktop-v1.0.3-x64.deb" aria-label="Download hacash-wallet-desktop-v1.0.3-x64.deb, 19.7 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Debian / Ubuntu</span><small>19.7 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.0.3-x64.deb</span></summary>
+            <p>hacash-wallet-desktop-v1.0.3-x64.deb</p><code>038708e2708a25506addc9da3198ee01dfaf9529988a13311d6f9b142e72a7e8</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/SHA256SUMS-v1.0.3-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release -->
+          <!-- release:linux-portable --><div class="build">
+          <a id="btn-linux-portable" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/hacash-wallet-desktop-v1.0.3-x64-portable" title="hacash-wallet-desktop-v1.0.3-x64-portable" aria-label="Download hacash-wallet-desktop-v1.0.3-x64-portable, 51.1 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Portable binary</span><small>51.1 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.0.3-x64-portable</span></summary>
+            <p>hacash-wallet-desktop-v1.0.3-x64-portable</p><code>ed4abf744b3b834d6c3d9a6afc88dd4c0de32c091d4ca8f7360a027b8b5a272b</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-desktop/SHA256SUMS-v1.0.3-desktop.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release --></div>
+        </article>
+        </div>
+        <div class="beta" id="beta"><!-- release:beta --><div class="beta-intro">
+        <h3>Windows beta <a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.1.0-beta.2" aria-label="Release notes for v1.1.0-beta.2">v1.1.0-beta.2<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></h3>
+        <p>HUSD #1027 on Hacash mainnet, transfer history and optional private alerts. Full includes a 1.4.1 node (DB1). Light uses an existing node.</p>
+        <p class="caution">Unsigned installers for manual testing only. No automatic updates to the beta. These builds share the stable profile. Use a separate Windows account and a wallet without funds.</p>
+      </div><div class="downloads"><div class="build">
+          <a id="btn-full-beta" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.0-beta.2/HPAY-1.1.0-Windows-x64-Full-setup.exe" title="HPAY-1.1.0-Windows-x64-Full-setup.exe" aria-label="Download HPAY-1.1.0-Windows-x64-Full-setup.exe, 14.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Full installer</span><small>14.3 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for HPAY-1.1.0-Windows-x64-Full-setup.exe</span></summary>
+            <p>HPAY-1.1.0-Windows-x64-Full-setup.exe</p><code>310fc33824aef776af04f18c327f02be620e6a29fa82316d28d15fe22d1c5d4d</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.0-beta.2/SHA256SUMS.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><div class="build">
+          <a id="btn-light-beta" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.0-beta.2/HPAY-1.1.0-Windows-x64-Light-setup.exe" title="HPAY-1.1.0-Windows-x64-Light-setup.exe" aria-label="Download HPAY-1.1.0-Windows-x64-Light-setup.exe, 12.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Light installer</span><small>12.3 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for HPAY-1.1.0-Windows-x64-Light-setup.exe</span></summary>
+            <p>HPAY-1.1.0-Windows-x64-Light-setup.exe</p><code>92b4aab6f70d3633428b2b385a5b3a82e6edf81d4e3cb2f72360232718865973</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.0-beta.2/SHA256SUMS.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div></div><!-- /release --></div>
+        <!-- release:linuxBeta --><div class="beta" id="linux-beta">
+      <div class="beta-intro"><h3>Linux Light beta <a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.1.0-linux-beta.1" aria-label="Release notes for v1.1.0-linux-beta.1">v1.1.0-linux-beta.1<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></h3>
+      <p>HUSD on Hacash mainnet for x64 systems using an existing node.</p><p class="caution">Manual testing only. Back up your wallet offline and use a separate user account without funds.</p></div>
+      <div class="downloads"><div class="build">
+          <a id="btn-linux-beta-appimage" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.0-linux-beta.1/hacash-wallet-desktop-v1.1.0-x64.AppImage" title="hacash-wallet-desktop-v1.1.0-x64.AppImage" aria-label="Download hacash-wallet-desktop-v1.1.0-x64.AppImage, 95.5 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>AppImage</span><small>95.5 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.1.0-x64.AppImage</span></summary>
+            <p>hacash-wallet-desktop-v1.1.0-x64.AppImage</p><code>2b0ef29316cfe9274a604bd8ab2c09b58bc757b00e5eadd4bdb9b7085f26b546</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.0-linux-beta.1/SHA256SUMS.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><div class="build">
+          <a id="btn-linux-beta-deb" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.0-linux-beta.1/hacash-wallet-desktop-v1.1.0-x64.deb" title="hacash-wallet-desktop-v1.1.0-x64.deb" aria-label="Download hacash-wallet-desktop-v1.1.0-x64.deb, 18.6 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Debian / Ubuntu</span><small>18.6 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.1.0-x64.deb</span></summary>
+            <p>hacash-wallet-desktop-v1.1.0-x64.deb</p><code>76df6494c2536072e383207dfd23a99a54c5d1813138b4c1826fff967238f84e</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.0-linux-beta.1/SHA256SUMS.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><div class="build">
+          <a id="btn-linux-beta-portable" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.0-linux-beta.1/hacash-wallet-desktop-v1.1.0-x64-portable" title="hacash-wallet-desktop-v1.1.0-x64-portable" aria-label="Download hacash-wallet-desktop-v1.1.0-x64-portable, 47.3 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Portable binary</span><small>47.3 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-wallet-desktop-v1.1.0-x64-portable</span></summary>
+            <p>hacash-wallet-desktop-v1.1.0-x64-portable</p><code>0120ce946ed6b210b312da9c61c9b2a7d5d754181adc979dd6b58067b5c319b3</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.1.0-linux-beta.1/SHA256SUMS.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div></div></div><!-- /release -->
+        <details class="note"><summary>Experimental wallet features</summary>
+          <p>The desktop AI Agent Wallet pilot can spend real HAC. Each payment needs your passphrase and approval in the wallet window. A channel can hold up to 10 HAC, and closing it requires the Hub to co-sign. Quantum Lab is experimental. Keep it off mainnet.</p>
+        </details>
+      </section>
 
-    <p class="section-title">Run your own pool (Linux server)</p>
+      <div class="chapter"><p class="eyebrow"><span></span>For operators</p><h2>Node &amp; payment services</h2></div>
+    <section class="product" id="node">
+      <div>
+        <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-node"/></svg><h2>Hacash Full Node</h2></div>
+        <!-- release:node-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/node-v1.0.10-hpay.1" aria-label="Release notes for node-v1.0.10-hpay.1">node-v1.0.10-hpay.1<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
+        <p>Standalone HPAY-compatible node for x64 systems. Version 1.0.10 uses DB8. Mining is disabled in the example configuration.</p>
+        <p>Local API <code>127.0.0.1:8080</code></p>
+        <a class="guide" href="start.html#node">Start your node on Windows or Linux <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="downloads"><!-- release:node-windows --><div class="build">
+          <a id="btn-node-windows" href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip" title="hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip" aria-label="Download hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip, 4.4 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>4.4 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip</span></summary>
+            <p>hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip</p><code>79979eb2a9fae0a8751cffa938effe3c5f06867ee28ceddf37b0630e0c2d0c8c</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release -->
+        <!-- release:node-linux --><div class="build">
+          <a id="btn-node-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz" title="hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz" aria-label="Download hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz, 4.2 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>4.2 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz</span></summary>
+            <p>hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz</p><code>9501a0c9e7d37d4db634873184388515fb02042b8051ecb89376c3d271e50fa5</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release --></div>
+    </section>
+    <section class="product" id="hub">
+      <div>
+        <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-hub"/></svg><h2>Fast Pay Hub</h2></div>
+        <!-- release:hub-version --><a class="version" href="https://github.com/Moskyera/hacash-wallet/releases/tag/v1.0.3-hub" aria-label="Release notes for v1.0.3-hub">v1.0.3-hub<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
+        <p>Run a Fast Pay service alongside a synchronized Hacash node. Keep the Hub on <code>127.0.0.1:8790</code> behind an HTTPS reverse proxy.</p>
+        <p>Technical preview. Hub confirmations cover layer 2 only. They do not settle a payment on the base chain.</p>
+        <div class="guide-links"><a href="https://github.com/Moskyera/hacash-wallet/blob/main/scripts/hpay-fast-pay-hub/README-WINDOWS.md">Windows guide <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><a href="https://github.com/Moskyera/hacash-wallet/blob/main/scripts/hpay-fast-pay-hub/README.md">Linux guide <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a></div>
+      </div>
+      <div class="downloads"><!-- release:hub-windows --><div class="build">
+          <a id="btn-hub-windows" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-hub/hpay-fast-pay-hub-v1.0.3-windows-x64.zip" title="hpay-fast-pay-hub-v1.0.3-windows-x64.zip" aria-label="Download hpay-fast-pay-hub-v1.0.3-windows-x64.zip, 6.2 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>6.2 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hpay-fast-pay-hub-v1.0.3-windows-x64.zip</span></summary>
+            <p>hpay-fast-pay-hub-v1.0.3-windows-x64.zip</p><code>74cee61aed09b7eeec586f223b992c675f4ae3844d469fc096952be3ff59e041</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-hub/SHA256SUMS-hpay-fast-pay-hub-v1.0.3-windows-x64.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release -->
+        <!-- release:hub-linux --><div class="build">
+          <a id="btn-hub-linux" href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-hub/hpay-fast-pay-hub-v1.0.3-linux-x64.tar.gz" title="hpay-fast-pay-hub-v1.0.3-linux-x64.tar.gz" aria-label="Download hpay-fast-pay-hub-v1.0.3-linux-x64.tar.gz, 6.6 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>6.6 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hpay-fast-pay-hub-v1.0.3-linux-x64.tar.gz</span></summary>
+            <p>hpay-fast-pay-hub-v1.0.3-linux-x64.tar.gz</p><code>eaea52a51e4e9b644907c1c4943d2a22baa36a871cc012f53f0dfcf27db95f70</code>
+            <a href="https://github.com/Moskyera/hacash-wallet/releases/download/v1.0.3-hub/SHA256SUMS-hpay-fast-pay-hub-v1.0.3-linux-x64.txt">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release --></div>
+    </section>
 
-    <div class="card">
-      <h2>HBIT pool</h2>
-      <p>Runs beside your own full node on a VPS or mini PC and pays miners with PPLNS.
-         The package includes the fullnode, the pool, systemd units and a setup script
-         that checks the machine before anything starts.</p>
-      <p id="pool-version" class="version">Latest release: loading...</p>
-      <a id="btn-pool" class="btn btn-secondary loading" href="#">Loading...</a>
-      <p id="err-pool" class="err" hidden></p>
-      <p style="margin-top:14px"><a href="pool.html">Install guide</a></p>
-    </div>
+      <div class="chapter"><p class="eyebrow"><span></span>For miners</p><h2>Hacash mining</h2></div>
+    <section class="product" id="miner">
+      <div>
+        <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-miner"/></svg><h2>HAC Miner Panel</h2></div>
+        <!-- release:miner-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/v0.5.10" aria-label="Release notes for v0.5.10">v0.5.10<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
+        <p>Choose Full to mine solo on a new machine. It includes a node, workers and the panel. Choose Miner only to join a payout pool or connect to a running mining node.</p>
+        <p>Both packages support Windows and Linux x64. Extract the entire archive before starting setup.</p>
+        <a class="guide" href="start.html#miner">Set up your miner on Windows or Linux <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="downloads"><h3>Full package</h3>
+        <!-- release:full --><div class="build">
+          <a id="btn-full" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.10/hacash-miner-full-windows-x64-v0.5.10.zip" title="hacash-miner-full-windows-x64-v0.5.10.zip" aria-label="Download hacash-miner-full-windows-x64-v0.5.10.zip, 15.5 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>15.5 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-miner-full-windows-x64-v0.5.10.zip</span></summary>
+            <p>hacash-miner-full-windows-x64-v0.5.10.zip</p><code>8f390d7aab815111d93b99bdd3ad7edd98233a11974ddf57ff1f63661937155b</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.10/hacash-miner-full-windows-x64-v0.5.10.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release -->
+        <!-- release:full-linux --><div class="build">
+          <a id="btn-full-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.10/hacash-miner-full-linux-x86_64-v0.5.10.tar.gz" title="hacash-miner-full-linux-x86_64-v0.5.10.tar.gz" aria-label="Download hacash-miner-full-linux-x86_64-v0.5.10.tar.gz, 15.2 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>15.2 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-miner-full-linux-x86_64-v0.5.10.tar.gz</span></summary>
+            <p>hacash-miner-full-linux-x86_64-v0.5.10.tar.gz</p><code>041ade6fdb1e1d174627e248dd5d353b06f628087d356b1c664ff7a8c4a1fd8d</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.10/hacash-miner-full-linux-x86_64-v0.5.10.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release -->
+        <h3>Miner only</h3>
+        <!-- release:only --><div class="build">
+          <a id="btn-only" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.10/hacash-miner-only-windows-x64-v0.5.10.zip" title="hacash-miner-only-windows-x64-v0.5.10.zip" aria-label="Download hacash-miner-only-windows-x64-v0.5.10.zip, 11.1 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Windows · ZIP</span><small>11.1 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-miner-only-windows-x64-v0.5.10.zip</span></summary>
+            <p>hacash-miner-only-windows-x64-v0.5.10.zip</p><code>ec742619672b50ef36a740e662f73faaa3feb1f040c16e4a8a66ae12b0726fa1</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.10/hacash-miner-only-windows-x64-v0.5.10.zip.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release -->
+        <!-- release:only-linux --><div class="build">
+          <a id="btn-only-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.10/hacash-miner-only-linux-x86_64-v0.5.10.tar.gz" title="hacash-miner-only-linux-x86_64-v0.5.10.tar.gz" aria-label="Download hacash-miner-only-linux-x86_64-v0.5.10.tar.gz, 11.0 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>11.0 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hacash-miner-only-linux-x86_64-v0.5.10.tar.gz</span></summary>
+            <p>hacash-miner-only-linux-x86_64-v0.5.10.tar.gz</p><code>2a2b67bb28c85374418fdcfd9852eea5b7fe25c492d1775ddb76e0d36219aad0</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/v0.5.10/hacash-miner-only-linux-x86_64-v0.5.10.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release --></div>
+    </section>
+    <section class="product" id="pool">
+      <div>
+        <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-pool"/></svg><h2>HBIT Pool</h2></div>
+        <!-- release:pool-version --><a class="version" href="https://github.com/Moskyera/fullnodedev/releases/tag/pool-v0.2.2" aria-label="Release notes for pool-v0.2.2">pool-v0.2.2<svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a><!-- /release -->
+        <p>Run a Hacash mining pool on a Linux x86_64 server. The archive includes the node, pool server, payout tool and systemd units.</p>
+        <a class="guide" href="pool.html">Installation &amp; operator guide <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="downloads"><!-- release:pool --><div class="build">
+          <a id="btn-pool" href="https://github.com/Moskyera/fullnodedev/releases/download/pool-v0.2.2/hbit-pool-linux-x86_64-pool-v0.2.2.tar.gz" title="hbit-pool-linux-x86_64-pool-v0.2.2.tar.gz" aria-label="Download hbit-pool-linux-x86_64-pool-v0.2.2.tar.gz, 11.1 MB"><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><span>Linux · TAR.GZ</span><small>11.1 MB</small></a>
+          <details class="hash">
+            <summary>SHA-256<span class="sr"> for hbit-pool-linux-x86_64-pool-v0.2.2.tar.gz</span></summary>
+            <p>hbit-pool-linux-x86_64-pool-v0.2.2.tar.gz</p><code>225588e8e27987b521e1c99cfefa092141b1d77f3b1ad6176c8d8d4ebf452e5e</code>
+            <a href="https://github.com/Moskyera/fullnodedev/releases/download/pool-v0.2.2/hbit-pool-linux-x86_64-pool-v0.2.2.tar.gz.sha256">Download checksum file <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </details>
+        </div><!-- /release --></div>
+    </section>
 
-    <div class="steps">
-      <h3>After download (Windows)</h3>
-      <ol>
-        <li>Extract the ZIP to a folder (e.g. <code>C:\HacashMiner</code>)</li>
-        <li>Double click <code>SETUP.bat</code> (full) or <code>SETUP-MINER.bat</code> (miner only)</li>
-        <li>Open <code>miner-panel.exe</code> , then Settings, enter your wallet, then Start</li>
-      </ol>
-    </div>
+      <section class="verification" id="verify">
+        <div class="product-name"><svg aria-hidden="true" class="icon"><use href="#i-shield"/></svg><h2>Verify a download</h2></div>
+        <p>Expand <strong>SHA-256</strong> below your download for the expected hash and the release checksum file. Run the command in your downloads folder using the exact filename, or use the local checker below.</p>
+        <div class="commands"><div><h3>Windows PowerShell</h3><code>Get-FileHash -Algorithm SHA256 .\FILENAME</code></div>
+        <div><h3>Linux</h3><code>sha256sum FILENAME</code></div></div>
+        <p>If any digit differs, stop. A matching checksum confirms the file matches the release. It does not authenticate the publisher. For mining packages, also check build provenance with <code>gh attestation verify FILENAME --repo Moskyera/fullnodedev</code>.</p>
+        <div id="checker" hidden>
+          <label for="package">Choose a downloaded installer or archive</label>
+          <input type="file" id="package" aria-describedby="local-only">
+          <p id="local-only">This browser checks the file locally. Choose only a release package listed above.</p>
+          <output id="result" for="package" role="status"></output>
+        </div>
+      </section>
 
-    <p class="section-title">Linux</p>
-
-    <div class="card">
-      <span class="badge badge-linux">Build from source</span>
-      <h2>Linux (AMD OpenCL)</h2>
-      <p>Prebuilt Linux x86_64 archives are on the releases page and are signed, so building is optional. To build anyway, the same miners as Windows: <code>poworker</code>, <code>diaworker</code>, <code>hacash</code>, optional <code>miner-panel</code> GUI. Requires Rust + OpenCL dev packages + ROCm or AMDGPU-PRO.</p>
-      <p><strong>RX 9070 XT:</strong> ROCm 6.4+ recommended. Panel preset auto-sets <code>work_groups=64</code>.</p>
-      <code class="linux-pre">sudo apt update
-sudo apt install -y build-essential ocl-icd-opencl-dev pkg-config
-git clone https://github.com/Moskyera/fullnodedev.git
-cd fullnodedev
-chmod +x scripts/mining-amd/*.sh
-./scripts/mining-amd/build-amd-miner.sh
-./scripts/mining-amd/install-configs.sh
-./scripts/mining-amd/list-opencl-devices.sh
-
-cp hacash.config.ini target/release/
-cd target/release
-./hacash
-# Wait for the node to finish syncing. It is done when the log says
-# &quot;all blocks sync finished&quot; and the height stops climbing. This takes
-# minutes to hours on a fresh machine. Do NOT start the miner before it.
-./poworker</code>
-      <p style="margin-top:16px">HACD diamonds: enable <code>[diamondminer]</code> in <code>hacash.config.ini</code>, then run <code>./diaworker</code>. Reward must be legacy PRIVAKEY (<code>1...</code>).</p>
-      <a class="btn btn-linux" href="https://github.com/Moskyera/fullnodedev/blob/main/docs/MINING-LINUX.md" target="_blank" rel="noopener">Full Linux guide (MINING-LINUX.md)</a>
-    </div>
-
-    <hr class="divider" />
-    <h1>HPAY-compatible Hacash Full Node</h1>
-    <p id="node-version" class="version">Latest release: loading...</p>
-    <p class="intro">
-      Run a Hacash full node for HPAY Fast Pay or an L2 hub without installing
-      mining software. This build uses the existing Istanbul/HVM runtime and
-      does not change Hacash consensus.
-    </p>
-
-    <div class="card btn-row">
-      <span class="badge">Node operators</span>
-      <h2>Standalone full node</h2>
-      <p>CPU-only node for Windows or Linux x86_64. Mining is disabled and the HTTP API binds to <code>127.0.0.1:8080</code> in the included example configuration. That is the node's own port. The Fast Pay Hub listens on a different one, so you can run both on the same machine at the same time.</p>
-      <a id="btn-node-windows" class="btn btn-primary" href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip">Download Full Node for Windows</a>
-      <a id="btn-node-linux" class="btn btn-linux" href="https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz">Download Full Node for Linux</a>
-      <p id="err-node" class="err" hidden></p>
-    </div>
-
-    <hr class="divider" />
-
-
-    <h1>HPAY Fast Pay Hub</h1>
-    <p id="hub-version" class="version">Latest release: loading...</p>
-    <p class="intro">
-      The Hub the HPAY wallet talks to. Run it on Windows, Linux or a VPS,
-      beside a trusted Hacash full node. It never needs anyone's wallet
-      private keys.
-    </p>
-
-    <div class="card btn-row">
-      <span class="badge badge-wallet">One-click VPS Hub</span>
-      <h2>Fast Pay network service</h2>
-      <p>Use this when you want to provide Fast Pay connections without enabling the Hub inside Miner Full. The Linux one-click installer asks only for your domain, a Hub name and whether it should install the full node too. It configures HTTPS automatically.</p>
-      <p>The Hub listens on <code>127.0.0.1:8790</code> and talks to a full node on <code>127.0.0.1:8080</code>. Two different ports, so the Hub and the node run side by side without clashing &mdash; the 8080 above is the node the Hub calls, not a port the Hub takes. Both stay private; only the HTTPS reverse proxy is public. On a new VPS, choose to install the full node and wait for it to synchronize before using Fast Pay.</p>
-      <a id="btn-hub-windows" class="btn btn-wallet-primary loading" href="#">Loading...</a>
-      <a id="btn-hub-linux" class="btn btn-linux loading" href="#">Loading...</a>
-      <a class="btn btn-secondary" href="https://github.com/Moskyera/hacash-wallet/blob/main/scripts/hpay-fast-pay-hub/README-WINDOWS.md" target="_blank" rel="noopener">Setup guide</a>
-      <p id="err-hub" class="err" hidden></p>
-      <p>This is a technical preview. A Hub confirmation is coordinated L2 state, not automatic L1 finality, and HPAY mainnet readiness remains fail-closed until every documented gate passes.</p>
-    </div>
-
-    <hr class="divider" />
-    <img class="logo logo-wallet" src="https://raw.githubusercontent.com/Moskyera/hacash-wallet/main/apps/mobile/src/assets/hb-icon.png" alt="Hacash Wallet" onerror="this.style.display='none'" />
-    <h1>Hacash Wallet</h1>
-    <p id="wallet-version" class="version">Latest releases: loading...</p>
-    <p class="intro">
-      Self-custody wallet for HAC, HACD, the Hacash BTC one-way-transfer asset, and L2 Fast Pay. Quantum Lab is experimental and not for mainnet use. One-click download, always the latest build from GitHub.
-    </p>
-
-    <p class="section-title section-title-wallet">Mobile (Android)</p>
-
-    <div class="card">
-      <span class="badge badge-wallet">arm64 · GrapheneOS OK</span>
-      <h2>Android APK</h2>
-      <p>Install on most phones (arm64). On GrapheneOS: download in browser, then Files, tap the APK, and allow the install if prompted.</p>
-      <a id="btn-mobile" class="btn btn-wallet-primary loading" href="#">Loading...</a>
-      <p id="err-mobile" class="err" hidden></p>
-    </div>
-
-    <p class="section-title section-title-wallet">Desktop (Windows)</p>
-
-    <div class="card btn-row">
-      <span class="badge badge-wallet">Recommended</span>
-      <h2>Windows x64 installer</h2>
-      <p>Full desktop wallet with installer. Includes HAC/HACD and Hacash BTC asset transfers, Fast Pay, Windows Hello, and Quantum Lab (experimental, not for mainnet).</p>
-      <p>It also carries the AI Agent Wallet as a <strong>bounded mainnet pilot</strong> on Windows and Linux, which spends real HAC. It is off until you turn it on, and every payment needs your wallet passphrase and a press in the wallet window &mdash; none is ever made without both. At most 10 HAC is at risk in any one Fast Pay channel, and a channel closes only if the Hub co-signs, so do not put in more than you can afford to lose.</p>
-      <a id="btn-win-setup" class="btn btn-wallet-primary loading" href="#">Loading...</a>
-      <a id="btn-win-msi" class="btn btn-wallet loading" href="#">Loading...</a>
-      <a id="btn-win-portable" class="btn btn-secondary loading" href="#">Loading...</a>
-      <p id="err-win" class="err" hidden></p>
-    </div>
-
-    <p class="section-title section-title-wallet">Desktop (Linux)</p>
-
-    <div class="card btn-row">
-      <span class="badge badge-linux">x64</span>
-      <h2>Linux builds</h2>
-      <p>AppImage runs on most distros. .deb for Debian/Ubuntu. Portable binary needs no install.</p>
-      <a id="btn-linux-appimage" class="btn btn-wallet-primary loading" href="#">Loading...</a>
-      <a id="btn-linux-deb" class="btn btn-wallet loading" href="#">Loading...</a>
-      <a id="btn-linux-portable" class="btn btn-secondary loading" href="#">Loading...</a>
-      <p id="err-linux" class="err" hidden></p>
-      <code class="linux-pre"># AppImage
-chmod +x hacash-wallet-desktop-*-x64.AppImage
-./hacash-wallet-desktop-*-x64.AppImage
-
-# Debian/Ubuntu
-sudo dpkg -i hacash-wallet-desktop-*-x64.deb</code>
-    </div>
-
+      <section id="local-protocol-ai" class="legacy">
     <h1>Local Protocol AI</h1>
     <p>An AI agent system that runs on your own graphics card. 38 specialists, 15 agents and an MCP tool server: no API keys, no subscriptions, nothing leaves your machine. Open source, MIT.</p>
 
@@ -295,268 +332,15 @@ copy .env.example .env           # Linux/macOS: cp .env.example .env
 start-ai.bat coder               # Linux/macOS: ./start-llama.sh coder</code>
       <p>It checks for updates every time it starts and shows what changed.</p>
     </div>
-
-
-    <footer>
-      <p>
-        AI: <a href="https://github.com/Moskyera/local-protocol-ai/releases">local-protocol-ai releases</a>
-        | Miner: <a href="https://github.com/Moskyera/fullnodedev/releases">fullnodedev releases</a>
-        | Node: <a href="https://github.com/Moskyera/fullnodedev/releases/tag/node-v1.0.10-hpay.1">standalone fullnode release</a>
-        | Hub: <a href="https://github.com/Moskyera/hacash-wallet/releases">Fast Pay Hub releases</a>
-        | Wallet: <a href="https://github.com/Moskyera/hacash-wallet/releases">hacash-wallet releases</a>
-      </p>
-      <p style="margin-top:8px">Windows 10/11 · Linux · Android arm64 · By Mosky</p>
-    </footer>
-  </div>
-  <script>
-    const MINER_REPO = "Moskyera/fullnodedev";
-    const WALLET_REPO = "Moskyera/hacash-wallet";
-    const HUB_REPO = "Moskyera/hacash-wallet";
-    // Matched by SUFFIX, not prefix: the version sits in the MIDDLE of these
-    // names (hpay-fast-pay-hub-v1.0.3-windows-x64.zip), so a prefix test goes
-    // stale on every release and both buttons quietly fall back to "Open
-    // GitHub Releases". This way the page never needs editing again.
-    const HUB_WINDOWS_SUFFIX = "-windows-x64.zip";
-    const HUB_LINUX_SUFFIX = "-linux-x64.tar.gz";
-    const HUB_WINDOWS_URL = "https://github.com/Moskyera/hacash-wallet/releases/latest";
-    const HUB_LINUX_URL = "https://github.com/Moskyera/hacash-wallet/releases/latest";
-    const FULL_PREFIX = "hacash-miner-full-windows-x64";
-    const ONLY_PREFIX = "hacash-miner-only-windows-x64";
-    const POOL_PREFIX = "hbit-pool-linux-x86_64";
-    const NODE_WINDOWS_PREFIX = "hpay-compatible-hacash-fullnode-windows-x64";
-    const NODE_LINUX_PREFIX = "hpay-compatible-hacash-fullnode-linux-x86_64";
-    const NODE_WINDOWS_URL = "https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip";
-    const NODE_LINUX_URL = "https://github.com/Moskyera/fullnodedev/releases/download/node-v1.0.10-hpay.1/hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz";
-
-    function pickAsset(assets, predicate) {
-      return (assets || []).find(predicate);
-    }
-
-    function fmtMb(size) {
-      return (size / 1048576).toFixed(1) + " MB";
-    }
-
-    function setBtn(id, errId, asset, label, fallbackUrl) {
-      const btn = document.getElementById(id);
-      const err = errId ? document.getElementById(errId) : null;
-      if (!btn) return;
-      if (!asset) {
-        btn.textContent = label + " (see GitHub Releases)";
-        btn.classList.remove("loading");
-        btn.href = fallbackUrl;
-        if (err) { err.hidden = false; err.textContent = "Could not load automatically."; }
-        return;
-      }
-      btn.href = asset.browser_download_url;
-      btn.textContent = label + " (" + fmtMb(asset.size) + ")";
-      btn.classList.remove("loading");
-      btn.setAttribute("download", asset.name);
-    }
-
-    function latestReleaseByTag(releases, suffix) {
-      return (releases || []).find(r => r.tag_name && r.tag_name.endsWith(suffix));
-    }
-
-    // --- HBIT pool (its own `pool-v*` releases) ---
-    //
-    // The pool is versioned and released separately from the miner: it is server
-    // software for an operator on a VPS, not a desktop program for a miner, and
-    // a fix to the thing that holds miners' money must not wait for a miner
-    // release. So this looks for the newest release whose tag starts `pool-v`,
-    // rather than taking whatever the newest miner release happens to carry.
-    fetch("https://api.github.com/repos/" + MINER_REPO + "/releases?per_page=30")
-      .then(r => r.json())
-      .then(list => {
-        const releases = (Array.isArray(list) ? list : []).filter(r => !r.draft);
-        const rel = releases.find(r => r.tag_name && r.tag_name.startsWith("pool-v")) || {};
-        const ver = document.getElementById("pool-version");
-        if (ver) {
-          ver.textContent = rel.tag_name
-            ? "Latest release: " + rel.tag_name
-            : "Latest release: see GitHub Releases";
-        }
-        setBtn("btn-pool", "err-pool",
-          pickAsset(rel.assets || [], a => a.name.startsWith(POOL_PREFIX)),
-          "Download HBIT pool (Linux)",
-          "https://github.com/Moskyera/fullnodedev/releases");
-      })
-      .catch(() => {
-        const b = document.getElementById("btn-pool");
-        if (b) {
-          b.href = "https://github.com/Moskyera/fullnodedev/releases";
-          b.textContent = "Download HBIT pool (see GitHub Releases)";
-          b.classList.remove("loading");
-        }
-      });
-
-    // --- Miner (newest published release, including pre-release RCs) ---
-    fetch("https://api.github.com/repos/" + MINER_REPO + "/releases?per_page=30")
-      .then(r => r.json())
-      .then(list => {
-        // GitHub returns releases newest-first; take the newest non-draft one so
-        // release candidates (e.g. v0.4.1-opencl-rc.9) are offered for download.
-        // Match the miner's exact tag family. A newer node-v* or pool-v*
-        // release must never replace the miner download.
-        const data = (Array.isArray(list) ? list : [])
-          .find(r => !r.draft && /^v(?:0|[1-9][0-9]*)\./.test(r.tag_name || "")) || {};
-        const ver = document.getElementById("miner-version");
-        if (ver && data.tag_name) {
-          ver.textContent = "Latest miner release: " + data.tag_name;
-        }
-        const assets = data.assets || [];
-        setBtn("btn-full", "err-full",
-          pickAsset(assets, a => a.name.startsWith(FULL_PREFIX)),
-          "Download Full package",
-          "https://github.com/Moskyera/fullnodedev/releases?q=v&expanded=true");
-        setBtn("btn-only", "err-only",
-          pickAsset(assets, a => a.name.startsWith(ONLY_PREFIX)),
-          "Download Miner only",
-          "https://github.com/Moskyera/fullnodedev/releases?q=v&expanded=true");
-      })
-      .catch(() => {
-        ["btn-full", "btn-only"].forEach(id => {
-          const b = document.getElementById(id);
-          b.href = "https://github.com/Moskyera/fullnodedev/releases?q=v&expanded=true";
-          b.textContent = "Open GitHub Releases";
-          b.classList.remove("loading");
-        });
-      });
-
-
-    // --- Standalone fullnode (its own `node-v*` releases) ---
-    fetch("https://api.github.com/repos/" + MINER_REPO + "/releases?per_page=30")
-      .then(r => r.json())
-      .then(list => {
-        const release = (Array.isArray(list) ? list : [])
-          .find(r => !r.draft && (r.tag_name || "").startsWith("node-v")) || {};
-        const ver = document.getElementById("node-version");
-        if (ver) {
-          ver.textContent = release.tag_name
-            ? "Latest node release: " + release.tag_name
-            : "Latest node release: see GitHub Releases";
-        }
-        const assets = release.assets || [];
-        setBtn("btn-node-windows", "err-node",
-          pickAsset(assets, a => a.name.startsWith(NODE_WINDOWS_PREFIX) && a.name.endsWith(".zip")),
-          "Download Full Node for Windows",
-          NODE_WINDOWS_URL);
-        setBtn("btn-node-linux", null,
-          pickAsset(assets, a => a.name.startsWith(NODE_LINUX_PREFIX) && a.name.endsWith(".tar.gz")),
-          "Download Full Node for Linux",
-          NODE_LINUX_URL);
-      })
-      .catch(() => {
-        const fallbacks = {
-          "btn-node-windows": [NODE_WINDOWS_URL, "Download Full Node for Windows"],
-          "btn-node-linux": [NODE_LINUX_URL, "Download Full Node for Linux"],
-        };
-        Object.entries(fallbacks).forEach(([id, [href, label]]) => {
-          const button = document.getElementById(id);
-          if (!button) return;
-          button.href = href;
-          button.textContent = label;
-          button.classList.remove("loading");
-        });
-      });
-
-    // --- Standalone HPAY Fast Pay Hub (its own hub-v* releases) ---
-    fetch("https://api.github.com/repos/" + HUB_REPO + "/releases?per_page=30")
-      .then(r => {
-        if (!r.ok) throw new Error("GitHub release request failed");
-        return r.json();
-      })
-      .then(list => {
-        const release = (Array.isArray(list) ? list : [])
-          .find(r => !r.draft && (r.tag_name || "").endsWith("-hub")) || {};
-        const ver = document.getElementById("hub-version");
-        if (ver) {
-          ver.textContent = release.tag_name
-            ? "Latest Hub release: " + release.tag_name
-            : "Latest Hub release: see GitHub Releases";
-        }
-        const assets = release.assets || [];
-        setBtn("btn-hub-windows", "err-hub",
-          pickAsset(assets, a => a.name.endsWith(HUB_WINDOWS_SUFFIX)),
-          "Download Fast Pay Hub for Windows",
-          HUB_WINDOWS_URL);
-        setBtn("btn-hub-linux", null,
-          pickAsset(assets, a => a.name.endsWith(HUB_LINUX_SUFFIX)),
-          "Download One-click Hub for Linux / VPS",
-          HUB_LINUX_URL);
-      })
-      .catch(() => {
-        const fallbacks = {
-          "btn-hub-windows": [HUB_WINDOWS_URL, "Download Fast Pay Hub for Windows"],
-          "btn-hub-linux": [HUB_LINUX_URL, "Download One-click Hub for Linux / VPS"],
-        };
-        Object.entries(fallbacks).forEach(([id, [href, label]]) => {
-          const button = document.getElementById(id);
-          if (!button) return;
-          button.href = href;
-          button.textContent = label;
-          button.classList.remove("loading");
-        });
-      });
-
-    // --- Wallet (mobile + desktop tags) ---
-    fetch("https://api.github.com/repos/" + WALLET_REPO + "/releases?per_page=30")
-      .then(r => r.json())
-      .then(releases => {
-        const mobile = latestReleaseByTag(releases, "-mobile");
-        const desktop = latestReleaseByTag(releases, "-desktop");
-        const ver = document.getElementById("wallet-version");
-        if (ver) {
-          const parts = [];
-          if (mobile) parts.push("Mobile " + mobile.tag_name);
-          if (desktop) parts.push("Desktop " + desktop.tag_name);
-          ver.textContent = parts.length ? "Latest: " + parts.join(" · ") : "See GitHub releases";
-        }
-
-        const mAssets = mobile ? mobile.assets : [];
-        setBtn("btn-mobile", "err-mobile",
-          pickAsset(mAssets, a => a.name.endsWith(".apk")),
-          "Download Android APK",
-          "https://github.com/Moskyera/hacash-wallet/releases");
-
-        const dAssets = desktop ? desktop.assets : [];
-        setBtn("btn-win-setup", null,
-          pickAsset(dAssets, a => a.name.includes("-setup.exe")),
-          "Windows Setup (recommended)",
-          "https://github.com/Moskyera/hacash-wallet/releases");
-        setBtn("btn-win-msi", null,
-          pickAsset(dAssets, a => a.name.endsWith(".msi")),
-          "Windows MSI installer",
-          "https://github.com/Moskyera/hacash-wallet/releases");
-        setBtn("btn-win-portable", "err-win",
-          pickAsset(dAssets, a => a.name.includes("-portable.exe")),
-          "Windows portable EXE",
-          "https://github.com/Moskyera/hacash-wallet/releases");
-        setBtn("btn-linux-appimage", null,
-          pickAsset(dAssets, a => a.name.endsWith(".AppImage")),
-          "Linux AppImage (recommended)",
-          "https://github.com/Moskyera/hacash-wallet/releases");
-        setBtn("btn-linux-deb", null,
-          pickAsset(dAssets, a => a.name.endsWith(".deb")),
-          "Linux .deb (Debian/Ubuntu)",
-          "https://github.com/Moskyera/hacash-wallet/releases");
-        setBtn("btn-linux-portable", "err-linux",
-          pickAsset(dAssets, a => a.name.includes("-portable") && !a.name.endsWith(".exe")),
-          "Linux portable binary",
-          "https://github.com/Moskyera/hacash-wallet/releases");
-      })
-      .catch(() => {
-        const fallback = "https://github.com/Moskyera/hacash-wallet/releases";
-        ["btn-mobile", "btn-win-setup", "btn-win-msi", "btn-win-portable",
-         "btn-linux-appimage", "btn-linux-deb", "btn-linux-portable"].forEach(id => {
-          const b = document.getElementById(id);
-          if (!b) return;
-          b.href = fallback;
-          b.textContent = "Open GitHub Releases";
-          b.classList.remove("loading");
-        });
-        const ver = document.getElementById("wallet-version");
-        if (ver) ver.textContent = "Could not load releases. Use GitHub link below.";
-      });
-  </script>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap bottom">
+    <span>By <a href="https://github.com/Moskyera">Mosky</a></span>
+    <a href="https://github.com/Moskyera/hacash-wallet/releases">Wallet &amp; Hub releases</a>
+    <a href="https://github.com/Moskyera/fullnodedev/releases">Node &amp; mining releases</a>
+    <a href="https://github.com/Moskyera/local-protocol-ai/releases">local-protocol-ai releases</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
 </html>

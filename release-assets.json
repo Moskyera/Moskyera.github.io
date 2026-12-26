@@ -1,0 +1,154 @@
+{
+  "v1.0.3-desktop": {
+    "hacash-wallet-desktop-v1.0.3-x64-setup.exe": [
+      13232545,
+      "1cf9db8d91753b02217709f9b13eec315b91177c6b69df99efdaf9e18c29ea74"
+    ],
+    "SHA256SUMS-v1.0.3-desktop.txt": [
+      643,
+      "96cb75af705f6aa690dcbeb40729c9f095b7a21c986f6b07de4378298246a71b"
+    ],
+    "hacash-wallet-desktop-v1.0.3-x64.msi": [
+      18468864,
+      "50984fe66f744c24594d050fbc9b00950fecd72bc89841bd56ea06c146e267e5"
+    ],
+    "hacash-wallet-desktop-v1.0.3-x64-portable.exe": [
+      48626176,
+      "3c69d5812674d25f973a896d26ab1e2e2ea88115e9f4bf01d2f87656948a7178"
+    ],
+    "hacash-wallet-desktop-v1.0.3-x64.AppImage": [
+      95660536,
+      "4c84146362703c390d1b8d3f8d0fa8f1e723a8eca24f15d74923eb8ca7ae5859"
+    ],
+    "hacash-wallet-desktop-v1.0.3-x64.deb": [
+      19740016,
+      "038708e2708a25506addc9da3198ee01dfaf9529988a13311d6f9b142e72a7e8"
+    ],
+    "hacash-wallet-desktop-v1.0.3-x64-portable": [
+      51141344,
+      "ed4abf744b3b834d6c3d9a6afc88dd4c0de32c091d4ca8f7360a027b8b5a272b"
+    ]
+  },
+  "v1.0.3-mobile": {
+    "hacash-wallet-mobile-v1.0.3-arm64.apk": [
+      37644888,
+      "d4560a0180663264ff88f29aff263dad6f208773c4d38bfa980cbace12f65fbf"
+    ],
+    "SHA256SUMS-v1.0.3-mobile.txt": [
+      104,
+      "b0d1e37fd42e9a22d28b1a978de4b4f4c26127366b3fae7a3fcf54380672107c"
+    ]
+  },
+  "v1.0.3-hub": {
+    "hpay-fast-pay-hub-v1.0.3-windows-x64.zip": [
+      6187553,
+      "74cee61aed09b7eeec586f223b992c675f4ae3844d469fc096952be3ff59e041"
+    ],
+    "SHA256SUMS-hpay-fast-pay-hub-v1.0.3-windows-x64.txt": [
+      107,
+      "2201b41972507b5fc2fde8ad3d6262d16c1e78740f47917257b76e7cb8eaa72b"
+    ],
+    "hpay-fast-pay-hub-v1.0.3-linux-x64.tar.gz": [
+      6586437,
+      "eaea52a51e4e9b644907c1c4943d2a22baa36a871cc012f53f0dfcf27db95f70"
+    ],
+    "SHA256SUMS-hpay-fast-pay-hub-v1.0.3-linux-x64.txt": [
+      108,
+      "ecc58a957cdf027ccbbd0f85d2417480b8e6b63a224a8d26b8020db5469a591a"
+    ]
+  },
+  "node-v1.0.10-hpay.1": {
+    "hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip": [
+      4376770,
+      "79979eb2a9fae0a8751cffa938effe3c5f06867ee28ceddf37b0630e0c2d0c8c"
+    ],
+    "hpay-compatible-hacash-fullnode-windows-x64-node-v1.0.10-hpay.1.zip.sha256": [
+      135,
+      "951c66a49bc456c28185852c369363dff8692d74b383f4cbfb0159ce89fcd525"
+    ],
+    "hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz": [
+      4186237,
+      "9501a0c9e7d37d4db634873184388515fb02042b8051ecb89376c3d271e50fa5"
+    ],
+    "hpay-compatible-hacash-fullnode-linux-x86_64-node-v1.0.10-hpay.1.tar.gz.sha256": [
+      138,
+      "1dea83888cf31e3ac4c5473fd9334aed6e53a74a6030b5d28632c84ab2d492cc"
+    ]
+  },
+  "v0.5.10": {
+    "hacash-miner-full-windows-x64-v0.5.10.zip": [
+      15483104,
+      "8f390d7aab815111d93b99bdd3ad7edd98233a11974ddf57ff1f63661937155b"
+    ],
+    "hacash-miner-full-windows-x64-v0.5.10.zip.sha256": [
+      109,
+      "f73252fa61640101defeb3f82b2819f662ed02c1754bed106dc4f611a8b93f25"
+    ],
+    "hacash-miner-only-windows-x64-v0.5.10.zip": [
+      11108780,
+      "ec742619672b50ef36a740e662f73faaa3feb1f040c16e4a8a66ae12b0726fa1"
+    ],
+    "hacash-miner-only-windows-x64-v0.5.10.zip.sha256": [
+      109,
+      "c132b5a1c4ebcd0e6c42a19f723d82a2626d0bb6ecb662a3173dfc7cf91a1e14"
+    ],
+    "hacash-miner-full-linux-x86_64-v0.5.10.tar.gz": [
+      15216224,
+      "041ade6fdb1e1d174627e248dd5d353b06f628087d356b1c664ff7a8c4a1fd8d"
+    ],
+    "hacash-miner-full-linux-x86_64-v0.5.10.tar.gz.sha256": [
+      112,
+      "cc08f087635afaf420dabc9405ec87b31d9a534a0515ea76f3fa3452e5b0c2df"
+    ],
+    "hacash-miner-only-linux-x86_64-v0.5.10.tar.gz": [
+      11027749,
+      "2a2b67bb28c85374418fdcfd9852eea5b7fe25c492d1775ddb76e0d36219aad0"
+    ],
+    "hacash-miner-only-linux-x86_64-v0.5.10.tar.gz.sha256": [
+      112,
+      "b20e791a4578d0ab7f099396616c7c508ee849e5df426f0bc54695824639b218"
+    ]
+  },
+  "pool-v0.2.2": {
+    "hbit-pool-linux-x86_64-pool-v0.2.2.tar.gz": [
+      11080076,
+      "225588e8e27987b521e1c99cfefa092141b1d77f3b1ad6176c8d8d4ebf452e5e"
+    ],
+    "hbit-pool-linux-x86_64-pool-v0.2.2.tar.gz.sha256": [
+      108,
+      "7b7a6a2fc5840d5cd6c8d13e24c4df867dc0fdb6ec240723e904a02a279a58cf"
+    ]
+  },
+  "v1.1.0-beta.2": {
+    "HPAY-1.1.0-Windows-x64-Full-setup.exe": [
+      14262439,
+      "310fc33824aef776af04f18c327f02be620e6a29fa82316d28d15fe22d1c5d4d"
+    ],
+    "SHA256SUMS.txt": [
+      211,
+      "f6aaa10603e1c8fc41e251a1b1e08dc86b9d916c3b5f91928348461f20c03f80"
+    ],
+    "HPAY-1.1.0-Windows-x64-Light-setup.exe": [
+      12336326,
+      "92b4aab6f70d3633428b2b385a5b3a82e6edf81d4e3cb2f72360232718865973"
+    ]
+  },
+  "v1.1.0-linux-beta.1": {
+    "hacash-wallet-desktop-v1.1.0-x64.AppImage": [
+      95513080,
+      "2b0ef29316cfe9274a604bd8ab2c09b58bc757b00e5eadd4bdb9b7085f26b546"
+    ],
+    "SHA256SUMS.txt": [
+      322,
+      "18c8608149b28906019631bfcddd9257dcab5b79c7efc810b99ad0df23d2b8d5"
+    ],
+    "hacash-wallet-desktop-v1.1.0-x64.deb": [
+      18630798,
+      "76df6494c2536072e383207dfd23a99a54c5d1813138b4c1826fff967238f84e"
+    ],
+    "hacash-wallet-desktop-v1.1.0-x64-portable": [
+      47284088,
+      "0120ce946ed6b210b312da9c61c9b2a7d5d754181adc979dd6b58067b5c319b3"
+    ]
+  }
+}

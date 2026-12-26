@@ -1,0 +1,16 @@
+{
+  "desktop": "v1.0.3-desktop",
+  "mobile": "v1.0.3-mobile",
+  "hub": "v1.0.3-hub",
+  "node": "node-v1.0.10-hpay.1",
+  "miner": "v0.5.10",
+  "pool": "pool-v0.2.2",
+  "beta": {
+    "published": true,
+    "tag": "v1.1.0-beta.2"
+  },
+  "linuxBeta": {
+    "published": true,
+    "tag": "v1.1.0-linux-beta.1"
+  }
+}
